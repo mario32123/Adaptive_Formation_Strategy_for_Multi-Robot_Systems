@@ -141,7 +141,7 @@ if __name__ == "__main__":
     parser.add_argument("--start-at", type=int, default=1)
     args = parser.parse_args()
 
-    repetitions = list(range(args.since, args.repetitions + 1))
+    repetitions = list(range(args.start_at, args.repetitions + 1))
 
     ctypes.windll.kernel32.SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED)
 

@@ -213,4 +213,4 @@ if __name__ == "__main__":
     arguments = analyzer.parse_args()
 
     train(arguments.algorithm, arguments.runs, arguments.agents,
-             arguments.iterations, arguments.collection)
+             arguments.iterations, arguments.dataset)
