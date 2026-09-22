@@ -1,0 +1,16 @@
+{
+  "folds": 10,
+  "restarts_per_fold": 10,
+  "seed": 20260804,
+  "algorithms": [
+    "PSO",
+    "MFO",
+    "CPO",
+    "MESSI"
+  ],
+  "class_names": [
+    "n-gone",
+    "Line_x",
+    "Line_y"
+  ]
+}

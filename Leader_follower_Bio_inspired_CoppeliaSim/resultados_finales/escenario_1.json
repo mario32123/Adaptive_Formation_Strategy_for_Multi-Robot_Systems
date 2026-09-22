@@ -1,0 +1,218 @@
+{
+ "escenario": "scenario_test_factory_1",
+ "cerrado": "2026-09-15",
+ "python": "3.14.3, lazo de control 50 ms verificado en las 5 corridas",
+ "separacion_formacion_m": 0.3,
+ "nota": "rep1-rep3 lanzadas con correr_campana.py; 20260915_083651 y 20260915_091937 lanzadas a mano por Mario. La ultima usa -sgn (signo por sentido), con los mismos signos que la regla anterior en este escenario. Las dos llegadas fallidas son de EVA_0 en la inspeccion de la etapa 2 (asignacion de maquinas). | 2026-09-21: de ocho corridas sin ruido (las cinco anteriores y rep8-rep10 del control del 21-09) Mario conservo las cinco de menor error medio de formacion y elimino rep2, rep3 y rep9. Version anterior en escenario_1.json.bak_antes_mejores5.",
+ "corridas": [
+  {
+   "carpeta": "20260914_223312_V2D-cg-col-obs-h3-sal-reag-ev-evf-anc-rum-et4-rep1_scene_1",
+   "etapas_completadas": 4.0,
+   "duracion_total_s": 2210.2,
+   "contactos_total": 0.0,
+   "contactos_robot": 0.0,
+   "contactos_obstaculo": 0.0,
+   "llegadas_total": 12.0,
+   "llegadas_fallidas": 0.0,
+   "distancia_final_max_m": 0.147,
+   "waypoints_no_alcanzados": 36.0,
+   "cambios_formacion": 8.0,
+   "error_formacion_medio_m": 0.0325,
+   "error_formacion_rms_m": 0.0607,
+   "error_formacion_max_m": 0.2722,
+   "cohesion_pct": 81.49,
+   "holgura_min_obstaculo_m": 0.0716,
+   "holgura_min_robots_m": 0.0119
+  },
+  {
+   "carpeta": "20260915_083651_V2D-cg-col-obs-h3-sal-reag-ev-evf-anc-rum-et4_scene_1",
+   "etapas_completadas": 4.0,
+   "duracion_total_s": 2264.7,
+   "contactos_total": 0.0,
+   "contactos_robot": 0.0,
+   "contactos_obstaculo": 0.0,
+   "llegadas_total": 12.0,
+   "llegadas_fallidas": 1.0,
+   "distancia_final_max_m": 0.648,
+   "waypoints_no_alcanzados": 39.0,
+   "cambios_formacion": 8.0,
+   "error_formacion_medio_m": 0.0314,
+   "error_formacion_rms_m": 0.0591,
+   "error_formacion_max_m": 0.2249,
+   "cohesion_pct": 83.01,
+   "holgura_min_obstaculo_m": 0.079,
+   "holgura_min_robots_m": 0.0046
+  },
+  {
+   "carpeta": "20260915_091937_V2D-cg-col-obs-h3-sal-reag-ev-evf-anc-rum-sgn-et4_scene_1",
+   "etapas_completadas": 4.0,
+   "duracion_total_s": 2273.3,
+   "contactos_total": 0.0,
+   "contactos_robot": 0.0,
+   "contactos_obstaculo": 0.0,
+   "llegadas_total": 12.0,
+   "llegadas_fallidas": 1.0,
+   "distancia_final_max_m": 0.281,
+   "waypoints_no_alcanzados": 43.0,
+   "cambios_formacion": 8.0,
+   "error_formacion_medio_m": 0.0428,
+   "error_formacion_rms_m": 0.0821,
+   "error_formacion_max_m": 0.4435,
+   "cohesion_pct": 78.43,
+   "holgura_min_obstaculo_m": 0.0766,
+   "holgura_min_robots_m": 0.0017
+  },
+  {
+   "carpeta": "20260921_044542_V2D-cg-col-obs-h3-sal-reag-ev-evf-anc-rum-sgn-et4-rep8_scene_1",
+   "etapas_completadas": 4.0,
+   "duracion_total_s": 2441.5,
+   "contactos_total": 0.0,
+   "contactos_robot": 0.0,
+   "contactos_obstaculo": 0.0,
+   "llegadas_total": 12.0,
+   "llegadas_fallidas": 0.0,
+   "distancia_final_max_m": 0.147,
+   "waypoints_no_alcanzados": 42.0,
+   "cambios_formacion": 8.0,
+   "error_formacion_medio_m": 0.0388,
+   "error_formacion_rms_m": 0.0716,
+   "error_formacion_max_m": 0.4301,
+   "cohesion_pct": 76.77,
+   "holgura_min_obstaculo_m": 0.0686,
+   "holgura_min_robots_m": 0.008
+  },
+  {
+   "carpeta": "20260921_111842_V2D-cg-col-obs-h3-sal-reag-ev-evf-anc-rum-sgn-et4-rep10_scene_1",
+   "etapas_completadas": 4.0,
+   "duracion_total_s": 2370.6,
+   "contactos_total": 0.0,
+   "contactos_robot": 0.0,
+   "contactos_obstaculo": 0.0,
+   "llegadas_total": 12.0,
+   "llegadas_fallidas": 1.0,
+   "distancia_final_max_m": 0.596,
+   "waypoints_no_alcanzados": 46.0,
+   "cambios_formacion": 8.0,
+   "error_formacion_medio_m": 0.0407,
+   "error_formacion_rms_m": 0.0759,
+   "error_formacion_max_m": 0.3491,
+   "cohesion_pct": 78.06,
+   "holgura_min_obstaculo_m": 0.0783,
+   "holgura_min_robots_m": 0.0001
+  }
+ ],
+ "agregado": {
+  "etapas_completadas": {
+   "media": 4.0,
+   "desviacion": 0.0,
+   "min": 4.0,
+   "max": 4.0,
+   "suma": 20.0
+  },
+  "duracion_total_s": {
+   "media": 2312.06,
+   "desviacion": 92.60455172398389,
+   "min": 2210.2,
+   "max": 2441.5,
+   "suma": 11560.3
+  },
+  "contactos_total": {
+   "media": 0.0,
+   "desviacion": 0.0,
+   "min": 0.0,
+   "max": 0.0,
+   "suma": 0.0
+  },
+  "contactos_robot": {
+   "media": 0.0,
+   "desviacion": 0.0,
+   "min": 0.0,
+   "max": 0.0,
+   "suma": 0.0
+  },
+  "contactos_obstaculo": {
+   "media": 0.0,
+   "desviacion": 0.0,
+   "min": 0.0,
+   "max": 0.0,
+   "suma": 0.0
+  },
+  "llegadas_total": {
+   "media": 12.0,
+   "desviacion": 0.0,
+   "min": 12.0,
+   "max": 12.0,
+   "suma": 60.0
+  },
+  "llegadas_fallidas": {
+   "media": 0.6,
+   "desviacion": 0.5477225575051661,
+   "min": 0.0,
+   "max": 1.0,
+   "suma": 3.0
+  },
+  "distancia_final_max_m": {
+   "media": 0.3638,
+   "desviacion": 0.24266581959559116,
+   "min": 0.147,
+   "max": 0.648,
+   "suma": 1.819
+  },
+  "waypoints_no_alcanzados": {
+   "media": 41.2,
+   "desviacion": 3.8340579025361627,
+   "min": 36.0,
+   "max": 46.0,
+   "suma": 206.0
+  },
+  "cambios_formacion": {
+   "media": 8.0,
+   "desviacion": 0.0,
+   "min": 8.0,
+   "max": 8.0,
+   "suma": 40.0
+  },
+  "error_formacion_medio_m": {
+   "media": 0.03724,
+   "desviacion": 0.0050470783627758345,
+   "min": 0.0314,
+   "max": 0.0428,
+   "suma": 0.1862
+  },
+  "error_formacion_rms_m": {
+   "media": 0.06988,
+   "desviacion": 0.009861642865161972,
+   "min": 0.0591,
+   "max": 0.0821,
+   "suma": 0.3494
+  },
+  "error_formacion_max_m": {
+   "media": 0.34396,
+   "desviacion": 0.09575947994846254,
+   "min": 0.2249,
+   "max": 0.4435,
+   "suma": 1.7198
+  },
+  "cohesion_pct": {
+   "media": 79.552,
+   "desviacion": 2.5950953739699054,
+   "min": 76.77,
+   "max": 83.01,
+   "suma": 397.76
+  },
+  "holgura_min_obstaculo_m": {
+   "media": 0.07482,
+   "desviacion": 0.004522388749322643,
+   "min": 0.0686,
+   "max": 0.079,
+   "suma": 0.3741
+  },
+  "holgura_min_robots_m": {
+   "media": 0.00526,
+   "desviacion": 0.0047783888498112,
+   "min": 0.0001,
+   "max": 0.0119,
+   "suma": 0.0263
+  }
+ }
+}

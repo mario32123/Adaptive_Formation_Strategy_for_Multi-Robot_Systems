@@ -1,0 +1,69 @@
+AJUSTES A APLICAR EN COPPELIASIM
+
+Comparacion entre Libraries\Scenery.py.bak_antes_pasillos_test y el Scenery.py actual.
+
+Solo cambiaron los bloques azules: las maquinas y las paredes
+conservan la posicion y el tamano que siempre tuvieron, asi que
+no aparecen aqui. Los lados van alineados con el mundo; en un
+objeto girado un cuarto de vuelta, ancho y largo se intercambian
+respecto al dialogo de CoppeliaSim.
+
+==========================================================================
+ESCENA  scenario_test_factory_1
+==========================================================================
+
+   3 objeto(s) por ajustar. Localizalos por su posicion y
+   tamano ACTUAL, y ponles los valores NUEVOS.
+
+   ACTUAL                           NUEVO                         
+   x       y       ancho   largo     x       y       ancho   largo  
+   --------------------------------------------------------------------
+   4.500   1.750   3.000   2.500     3.950   3.000   5.900   2.600  
+   5.000   5.500   6.000   1.000     5.050   5.500   8.100   1.000  
+   4.500   9.000   3.000   2.000     4.750   8.350   4.300   3.300  
+
+==========================================================================
+ESCENA  scenario_test_factory_6
+==========================================================================
+
+   3 objeto(s) por ajustar. Localizalos por su posicion y
+   tamano ACTUAL, y ponles los valores NUEVOS.
+
+   ACTUAL                           NUEVO                         
+   x       y       ancho   largo     x       y       ancho   largo  
+   --------------------------------------------------------------------
+   5.000   5.000   2.000   6.000     5.000   5.250   2.000   8.100  
+   3.000   5.000   2.000   2.000     2.500   3.850   3.000   4.300  
+   7.000   5.000   2.000   2.000     7.300   3.600   2.600   4.800  
+
+==========================================================================
+ESCENA  scenario_test_factory_8
+==========================================================================
+
+   1 objeto(s) por ajustar. Localizalos por su posicion y
+   tamano ACTUAL, y ponles los valores NUEVOS.
+
+   ACTUAL                           NUEVO                         
+   x       y       ancho   largo     x       y       ancho   largo  
+   --------------------------------------------------------------------
+   5.000   5.000   3.000   2.000     5.050   5.000   8.100   6.600  
+
+==========================================================================
+ESCENA  scenario_test_factory_9
+==========================================================================
+
+   3 objeto(s) por ajustar. Localizalos por su posicion y
+   tamano ACTUAL, y ponles los valores NUEVOS.
+
+   ACTUAL                           NUEVO                         
+   x       y       ancho   largo     x       y       ancho   largo  
+   --------------------------------------------------------------------
+   5.000   3.750   2.000   6.500     5.000   4.900   2.000   8.800  
+   1.000   4.750   2.000   0.500     1.550   4.000   3.100   4.600  
+   9.000   4.750   2.000   0.500     8.450   4.000   3.100   4.600  
+
+==========================================================================
+TOTAL: 10 objetos por ajustar en los cuatro escenarios.
+
+Despues de aplicarlos, verifica escena por escena con:
+    python comparar_escena_python.py scenario_test_factory_1
