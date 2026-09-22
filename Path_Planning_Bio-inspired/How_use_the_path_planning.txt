@@ -1,0 +1,19 @@
+Introduction
+
+The folder "Libraries" contains several files, including "remoteApi.dll", which is used for communication between CoppeliaSim and Python on Windows systems, and "remoteApi.so", which is used when working on Linux operating systems.
+
+Additionally, the program "Scenary" contains all the scenarios used throughout the doctoral research. The program "Histogram_Neighbor_optimization" is also included and is used to optimize the optimal path.
+
+Finally, the program "Bioinspired_Algorithm" contains the four algorithms used in this work, along with their corresponding objective functions. This module is designed to be easily extendable, allowing additional algorithms to be incorporated by simply creating a new class.
+
+Program Usage
+
+The first program to be executed is "main_path_planning_optimization". In this script, it is possible to configure the selected scenario, the bio-inspired algorithm, the search space, and the number of experiments. This program generates the optimal path for each proposed scenario, and the results are stored in the folder "Results_bio_inspired_path_planning".
+
+Next, the program "follow_path_planning" should be executed. In this script, the user can configure the robot that will follow the trajectory within CoppeliaSim, the algorithm used to generate the path, and the PID controller based on the methodology presented in the paper "Enhancing VSSS Pose Control with Hardware Acceleration and Bio-Inspired Algorithm Optimization". This program not only controls the robot (located in the "scenario_CoppeliaSim" folder) to follow the planned trajectory, but also generates a CSV file containing the robot's executed trajectory.
+
+Finally, the program "plot_path_planning" is executed to compare the planned path with the trajectory followed by the robot. In this script, several parameters can be configured, such as the selected scenario and the bio-inspired algorithms used.
+
+Additional Information
+
+For further details, please refer to the course associated with this project, available on YouTube (link provided below).

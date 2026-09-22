@@ -1,0 +1,11 @@
+scenario,area,x_max,y_max,true,PSO,MFO,CPO,GOAT
+0,12.0,6.0,2.0,n-gon,n-gon,n-gon,n-gon,n-gon
+0,8.0,2.0,4.0,n-gon,n-gon,n-gon,n-gon,n-gon
+0,4.0,1.0,4.0,Line_y,Line_y,Line_y,n-gon,Line_y
+1,18.0,6.0,3.0,Line_x,Line_x,Line_x,n-gon,Line_x
+1,12.0,4.0,3.0,n-gon,n-gon,n-gon,n-gon,n-gon
+1,6.0,2.0,3.0,n-gon,n-gon,n-gon,n-gon,n-gon
+2,12.0,6.0,2.0,n-gon,n-gon,n-gon,n-gon,n-gon
+2,16.0,8.0,2.0,Line_x,Line_x,Line_x,n-gon,Line_x
+3,14.0,7.0,2.0,n-gon,n-gon,n-gon,n-gon,n-gon
+3,24.0,4.0,6.0,Line_y,Line_y,Line_y,Line_y,Line_y

@@ -1,0 +1,36 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Editors and environments
+.idea/
+.vscode/
+venv/
+.venv/
+
+# Working copies kept while editing, never published
+*.bak
+*.bak_*
+_backup_*/
+
+# Output written by the scripts while running
+Leader_follower_Bio_inspired_CoppeliaSim/results_bio_inspired_swarm_robots/*
+!Leader_follower_Bio_inspired_CoppeliaSim/results_bio_inspired_swarm_robots/.gitkeep
+Leader_follower_Bio_inspired_CoppeliaSim/logs_campana/
+Leader_follower_Bio_inspired_CoppeliaSim/logs_ablacion/
+Leader_follower_Bio_inspired_CoppeliaSim/descartadas/
+Leader_follower_Bio_inspired_CoppeliaSim/run_records/*/
+Leader_follower_Bio_inspired_CoppeliaSim/html/
+Leader_follower_Bio_inspired_CoppeliaSim/latex/
+Leader_follower_Bio_inspired_CoppeliaSim/rtf/
+
+# Large material that belongs to other studies
+Path_Planning_Bio-inspired/Results_7_au_Petro*/
+Path_Planning_Bio-inspired/Anymal_Results/
+*.zip
+!Leader_follower_Bio_inspired_CoppeliaSim/run_records/*.zip
+!Leader_follower_Bio_inspired_CoppeliaSim/selector_test_logs.zip
+
+# CoppeliaSim leftovers
+*.ttt~
+*.ttm~
