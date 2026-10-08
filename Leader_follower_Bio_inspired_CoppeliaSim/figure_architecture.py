@@ -1,6 +1,6 @@
 """
 @file figure_architecture.py
-@brief Block diagram of the proposed architecture (Fig. 3 of the IEEE Access article).
+@brief Block diagram of the proposed architecture (Fig. 1 of the IEEE Access article).
 
 What the figure has to show
 ---------------------------
@@ -77,25 +77,29 @@ SIZE_TILE = 2.0    # robot size inside the formation tiles
 
 ### Drawing primitives ###
 
-def height_box(n_lines):
-    return 2 * MARGIN + HEIGHT_TITLE + n_lines * HEIGHT_LINE
+def height_box(n_lines, n_title=1):
+    return 2 * MARGIN + n_title * HEIGHT_TITLE + n_lines * HEIGHT_LINE
 
 
 def box(ax, x, y_above, width, title, lines, color, x_text=None):
     """One block hanging from y_above; returns its bottom edge."""
 
-    height = height_box(len(lines))
+    titles = title.split("\n")
+    height = height_box(len(lines), len(titles))
     y = y_above - height
 
     ax.add_patch(FancyBboxPatch(
         (x, y), width, height, boxstyle="round,pad=0,rounding_size=0.9",
         facecolor=color, edgecolor=EDGE, linewidth=0.9, zorder=3))
 
-    ax.text(x + width / 2, y_above - MARGIN, title, ha="center", va="top",
-            fontsize=SIZE_TITLE, fontweight="bold", color=INK, zorder=4)
+    cursor = y_above - MARGIN
+
+    for line in titles:
+        ax.text(x + width / 2, cursor, line, ha="center", va="top",
+                fontsize=SIZE_TITLE, fontweight="bold", color=INK, zorder=4)
+        cursor -= HEIGHT_TITLE
 
     center = x + width / 2 if x_text is None else x_text
-    cursor = y_above - MARGIN - HEIGHT_TITLE
 
     for line in lines:
         ax.text(center, cursor, line, ha="center", va="top",
@@ -253,7 +257,8 @@ if __name__ == "__main__":
     ### A. Leader route ###
 
     below = box(ax, 2.6, 58.4, 12.2, "Path planner",
-                 ["bio-inspired,", "separate study;", "layout and goal"], OPTIMIZER)
+                 ["Bio-inspired", "algorithm, area", "layout and goal",
+                  "position"], OPTIMIZER)
 
     limit(ax, 16.6, 44.2, 13.6, 14.0)
     rectangle(ax, 19.6, 47.8, 2.2, 6.6, OBSTACLE)
@@ -347,7 +352,8 @@ if __name__ == "__main__":
     robot(ax, 81.6, 38.75, 0, 1.6)
 
     below_d = box(ax, 3.0, Y1, 17.0, "Descriptors",
-                   [r"$x_{\max}$, $y_{\max}$, $Area$", r"at waypoint $k{+}3$", "of the leader route"],
+                   [r"$x_{\max}$, $y_{\max}$, $Area$", "at each waypoint",
+                    "along the leader's route"],
                    OPTIMIZER)
     y_c1 = (Y1 + below_d) / 2
 
@@ -362,20 +368,25 @@ if __name__ == "__main__":
     route(ax, [(20.0, y_c1), (24.0, y_c1)])
 
     below_r = box(ax, 51.0, Y1, 18.0, "Switching rules",
-                   ["confirmed after", r"3 waypoints; $n$-gon", "once all robots clear"],
+                   ["confirmed after", "3 waypoints"],
                    OPTIMIZER)
     route(ax, [(47.0, y_c1), (51.0, y_c1)])
 
     width_t, gap = 8.3, 0.55
     x_t = 72.6
-    height_t = Y1 - below_r
+
+    ### The tiles hold drawn robots, so their height is the one a three-line block
+    ### measures and does not follow the switching-rules block above them.
+
+    height_t = height_box(3)
+    y_t = Y1 - height_t
     for i, tipo in enumerate(["n-gon", "Line-x", "Line-y"]):
         xt = x_t + i * (width_t + gap)
-        ax.add_patch(FancyBboxPatch((xt, below_r), width_t, height_t,
+        ax.add_patch(FancyBboxPatch((xt, y_t), width_t, height_t,
                                     boxstyle="round,pad=0,rounding_size=0.8",
                                     facecolor="white", edgecolor=EDGE, linewidth=0.8, zorder=3))
-        formation(ax, xt + width_t / 2, below_r + height_t / 2 + 1.2, tipo)
-        ax.text(xt + width_t / 2, below_r + 0.7, tipo, ha="center", va="bottom",
+        formation(ax, xt + width_t / 2, y_t + height_t / 2 + 1.2, tipo)
+        ax.text(xt + width_t / 2, y_t + 0.7, tipo, ha="center", va="bottom",
                 fontsize=SIZE_TEXT, color=INK, zorder=6)
     route(ax, [(69.0, y_c1), (72.6, y_c1)])
     x_end_t = x_t + 3 * width_t + 2 * gap
@@ -393,7 +404,7 @@ if __name__ == "__main__":
     y_c2 = (Y2 + below_fc) / 2
 
     mean_t = (x_t + x_end_t) / 2
-    route(ax, [(mean_t, below_r), (mean_t, 22.4), (15.25, 22.4), (15.25, Y2)])
+    route(ax, [(mean_t, y_t), (mean_t, 22.4), (15.25, 22.4), (15.25, Y2)])
     label(ax, 46.0, 22.4, r"offsets $\delta_k$ of the selected formation")
 
     def row(x, width, title, lines, color):
@@ -401,25 +412,32 @@ if __name__ == "__main__":
         return box(ax, x, y_c2 + height / 2, width, title, lines, color)
 
     row(34.0, 18.0, "Reactive avoidance",
-         ["heading bent around", "teammates, machines;", "speed scaled"], ROBOT)
+         ["avoid teammates", "and machines"], ROBOT)
     route(ax, [(27.5, y_c2), (34.0, y_c2)])
     label(ax, 30.75, y_c2 + 1.9, "set point")
 
     row(58.5, 17.0, "Robot controller",
-         ["PID on heading,", "proportional speed;", "leader on its route"], ROBOT)
+         ["PID heading control"], ROBOT)
     route(ax, [(52.0, y_c2), (58.5, y_c2)])
     label(ax, 55.25, y_c2 + 1.9, r"$\theta_{\mathrm{ref}}$")
 
-    height_sim = height_box(4)
-    below_sim = box(ax, 82.0, y_c2 + height_sim / 2, 16.0, "CoppeliaSim",
-                     ["EVA robots,", "differential drive", "", ""], SIMULATOR)
+    x_sim, width_sim = 80.5, 18.0
+    mid_sim = x_sim + width_sim / 2
+    height_sim = height_box(2, 3)
+    below_sim = box(ax, x_sim, y_c2 + height_sim / 2, width_sim,
+                     "Mobile robots\nmovement and robot\npose estimation",
+                     ["", ""], SIMULATOR)
     for i in range(3):
-        robot(ax, 86.0 + i * 4.0, below_sim + 2.6, 0, 2.2, LEADER if i == 2 else FOLLOWER)
-    route(ax, [(75.5, y_c2), (82.0, y_c2)])
-    label(ax, 78.75, y_c2 + 1.9, r"$\omega_l,\ \omega_r$")
+        robot(ax, mid_sim + (i - 1) * 4.0, below_sim + 2.6, 0, 2.2,
+              LEADER if i == 2 else FOLLOWER)
+    route(ax, [(75.5, y_c2), (x_sim, y_c2)])
+    label(ax, (75.5 + x_sim) / 2, y_c2 + 1.9, r"$\omega_l,\ \omega_r$")
 
-    route(ax, [(90.0, below_sim), (90.0, 3.4), (15.25, 3.4), (15.25, below_fc)], color=ACCENT)
-    label(ax, 52.0, 3.4, "measured pose: closes the formation loop and the avoidance", color=ACCENT)
+    route(ax, [(mid_sim, below_sim), (mid_sim, 3.4), (15.25, 3.4), (15.25, below_fc)],
+          color=ACCENT)
+    label(ax, 52.0, 3.4,
+          "Measure pose: closes the formation loop and the avoidance obstacle/teammate",
+          color=ACCENT)
 
     os.makedirs(FOLDER, exist_ok=True)
 
