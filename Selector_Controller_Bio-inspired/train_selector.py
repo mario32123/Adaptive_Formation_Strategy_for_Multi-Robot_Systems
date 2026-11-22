@@ -76,7 +76,7 @@ PREFIX = "Formation_Selector"
 SEED_BASE = 1000
 
 
-def train(name_algorithm, runs, agents, iterations, collection):
+def train(name_algorithm, runs, agents, iterations, collection, tag=""):
     """
     Runs one training campaign and writes its CSV.
 
@@ -93,6 +93,18 @@ def train(name_algorithm, runs, agents, iterations, collection):
         (Array, Float) = best weight vector of the campaign and its loss
     """
     class_of, method, key = ALGORITHMS[name_algorithm]
+
+    ### A tag keeps campaigns that differ in something other than the algorithm
+    ### from overwriting each other, and puts the difference in the file name
+    ### where it can be seen. The weights for two robots and for three are
+    ### trained by the same PSO on different thresholds, and reading the wrong
+    ### one is a silent mistake: the selector answers, just by the wrong rule.
+    ###
+    ### Every column inside the file is named from this key as well, so a reader
+    ### asking for the tagged key gets a consistent file.
+
+    if tag:
+        key = "%s_%s" % (key, tag)
 
     ### One place sets the budget for whichever optimizer is chosen ###
 
@@ -207,10 +219,12 @@ if __name__ == "__main__":
     analyzer.add_argument("--iterations", type=int, default=1000,
                             help="iterations per run, 1000 by default")
 
+    analyzer.add_argument("--tag", default="",
+                            help="suffix for the output file, e.g. 2robots")
     analyzer.add_argument("--dataset", default="entrenamiento",
                             help="dataset, entrenamiento by default")
 
     arguments = analyzer.parse_args()
 
     train(arguments.algorithm, arguments.runs, arguments.agents,
-             arguments.iterations, arguments.dataset)
+             arguments.iterations, arguments.dataset, arguments.tag)

@@ -28,6 +28,7 @@ Finally comment:
 
 import math
 import os
+import Libraries.Obstacle_Field as Obstacle_Field
 import time
 import Libraries.Bioinspired_Algorithm as PSO_Algorithm
 import Libraries.sim as sim
@@ -189,6 +190,78 @@ def names_of_robots(n=None):
         return names
 
     return ["EVA_0"] + ["EVA_0#%d" % i for i in range(n - 1)]
+
+
+### Occupancy grid the avoidance is read from, the same map the descriptors
+### and the controller geometry use. None keeps the analytic rectangles of
+### Scenery.py, which is what the simulated campaigns run on.
+
+MAP_OCCUPANCY = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "..", "..", "..",
+    "pioneer_aria_slam", "maps", "mapa_pioneer_2026_10_04_edit.yaml")
+
+_grid_occupancy = None
+
+
+def _grid_of_the_map():
+    """
+    The occupancy grid, read once and kept.
+
+    Return:
+
+        (OccupancyGrid or None) = None when no map is configured
+    """
+    global _grid_occupancy
+
+    if MAP_OCCUPANCY is None:
+        return None
+
+    if _grid_occupancy is None:
+        import Libraries.Occupancy_Grid as OG
+        _grid_occupancy = OG.OccupancyGrid(MAP_OCCUPANCY, margin=0.0)
+
+    return _grid_occupancy
+
+
+### ------------------------------------------------------------------------ ###
+###  Which robot the distances are sized for                                  ###
+###                                                                           ###
+###  Every number above was measured on the EVA, a disc of 0.11 m. A Pioneer  ###
+###  3-AT is 0.280 m, 2.55 times larger, and the building of the pilot is     ###
+###  tight for it: a reaction distance of 0.76 m, which is what scaling by    ###
+###  the radius gives, leaves the law inside its reaction distance over 84 %  ###
+###  of the space a Pioneer can reach, and makes the two sides of a 0.80 m    ###
+###  doorway fight each other, 17 reversals of the turn in 1.9 m. Left at the ###
+###  EVA's 0.30 m instead, a Pioneer starts reacting when the wall is 2 cm    ###
+###  from its body.                                                           ###
+###                                                                           ###
+###  0.40 m was chosen from two directions that agree: the body radius plus   ###
+###  one control step plus the stopping distance, and a sweep of the law over ###
+###  the real map, where 0.35 to 0.40 is the band that keeps the corridor     ###
+###  cancelling exactly while still leaving 7 cm of margin in the doorway.    ###
+###  check_avoidance_on_map.py reproduces that sweep.                         ###
+###                                                                           ###
+###  The teammate distances are scaled by the same ratio. They stay silent    ###
+###  while the formation holds, because 1.162 m of spacing less two radii is  ###
+###  0.60 m of clearance, well outside the 0.38 m they react at, and wake up  ###
+###  during the transitions, which is where the pair actually gets close.     ###
+### ------------------------------------------------------------------------ ###
+
+ROBOT_PROFILE = os.environ.get("SWARM_ROBOT",
+                               "pioneer" if MAP_OCCUPANCY else "eva")
+
+if ROBOT_PROFILE == "pioneer":
+
+    ### The name is historical. It is the radius of whichever robot is driven.
+    RADIUS_ROBOT_EVA_M = 0.280
+
+    INFLUENCE_AVOIDANCE_M = 0.40
+    MARGIN_HARD_AVOIDANCE_M = 0.15
+
+    INFLUENCE_TEAMMATE_FORMATION_M = 0.38
+    INFLUENCE_TEAMMATE_WHILE_RUNNING_M = 0.26
+    MARGIN_HARD_TEAMMATE_FORMATION_M = 0.13
+    MARGIN_HARD_TEAMMATE_WHILE_RUNNING_M = 0.08
 
 
 class EVA_robot():
@@ -543,6 +616,17 @@ class EVA_robot():
 
         needed = RADIUS_ROBOT_EVA_M + MARGIN_HARD_AVOIDANCE_M + 0.01
 
+        ### On a real map there are no faces to push out through, and a goal
+        ### deep inside a wall has no outward normal worth computing. The
+        ### nearest point that keeps the clearance is what the caller wants in
+        ### either case, and the grid can answer it directly.
+
+        grid = _grid_of_the_map()
+
+        if grid is not None:
+            moved = grid.nearest_clear(gx, gy, needed)
+            return moved if moved is not None else (gx, gy)
+
         for x0, x1, y0, y1 in rectangles:
 
             qx, qy = min(max(gx, x0), x1), min(max(gy, y0), y1)
@@ -706,10 +790,34 @@ class EVA_robot():
 
             obstacles.append((("robot", j), q[0], q[1], 2.0 * RADIUS_ROBOT_EVA_M, None, influence, margin))
 
-        for k, rect in enumerate(rectangles):
-            x0, x1, y0, y1 = rect
-            obstacles.append((("object", k), min(max(px, x0), x1), min(max(py, y0), y1),
-                               RADIUS_ROBOT_EVA_M, rect, INFLUENCE_AVOIDANCE_M, MARGIN_HARD_AVOIDANCE_M))
+        grid = _grid_of_the_map()
+
+        if grid is not None:
+
+            ### A real building has no rectangles to enumerate: 98.5 % of the
+            ### occupied cells of the pilot's map belong to one connected
+            ### region, so there is no object to index and no face to read. The
+            ### obstacles are groups of laser returns instead, and the nearest
+            ### point of each group is the same q_o the rectangle branch
+            ### computes. Teammates are cut out of the scan and added above with
+            ### their own distances, or they would be avoided as walls.
+
+            facing = heading_current if heading_current is not None else math.atan2(uy, ux)
+            others = [(positions[j][0], positions[j][1])
+                      for j in range(len(positions)) if j != i]
+
+            for key, qx, qy, _ in Obstacle_Field.obstacles_around(
+                    grid, px, py, facing, others):
+
+                obstacles.append((key, qx, qy, RADIUS_ROBOT_EVA_M, None,
+                                   INFLUENCE_AVOIDANCE_M, MARGIN_HARD_AVOIDANCE_M))
+
+        else:
+
+            for k, rect in enumerate(rectangles):
+                x0, x1, y0, y1 = rect
+                obstacles.append((("object", k), min(max(px, x0), x1), min(max(py, y0), y1),
+                                   RADIUS_ROBOT_EVA_M, rect, INFLUENCE_AVOIDANCE_M, MARGIN_HARD_AVOIDANCE_M))
 
         vx, vy = ux, uy
 
@@ -746,6 +854,13 @@ class EVA_robot():
             if side is None:
                 if key[0] == "robot":
                     side = 1.0
+                elif rect is None:
+                    ### A group of returns has no ends to compare, so the side is
+                    ### the one whose tangent already leads toward the goal.
+                    ### Simulated over the real map this cancels exactly between
+                    ### the two walls of a symmetric corridor, which is the case
+                    ### an inconsistent choice turns into a constant rotation.
+                    side = Obstacle_Field.side_toward_goal(qx, qy, px, py, ux, uy)
                 else:
                     side = self.side_most_short(rect, px, py, qx, qy, rx, ry, gx, gy, ux, uy)
                 self.side_avoidance[i][key] = side

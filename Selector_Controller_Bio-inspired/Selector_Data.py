@@ -59,10 +59,19 @@ FOLDER_DATA = "selector_data"
 CLASSES = ["n-gone", "Line_x", "Line_y"]
 
 ### Arena dimensions, used as normalisers so that no test sample influences the ###
-### scaling of the inputs                                                       ###
+### scaling of the inputs.                                                      ###
+###                                                                             ###
+### These now describe the real building mapped with SLAM, 23.65 by 26.45 m, not ###
+### the 10 by 10 m simulated floor. A span cannot exceed the longer side of the  ###
+### map and the free area cannot exceed its area, which is the same reasoning as ###
+### before applied to the arena the swarm actually runs in.                      ###
+###                                                                             ###
+### The simulated values were AREA_MAX_M2 = 100.0 and OPENING_MAX_M = 10.0. To   ###
+### reproduce the published simulation results, put them back: a network trained ###
+### on one scale and executed on another selects the wrong formation silently.   ###
 
-AREA_MAX_M2 = 100.0
-OPENING_MAX_M = 10.0
+AREA_MAX_M2 = 625.5
+OPENING_MAX_M = 26.45
 
 ### Network shape ###
 

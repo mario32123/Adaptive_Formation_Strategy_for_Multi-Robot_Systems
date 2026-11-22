@@ -47,6 +47,10 @@ import Selector_Data as DS
 from train_selector import ALGORITHMS, FOLDER_RESULTS, PREFIX
 
 
+### Datasets reported by a run. Overridable from the command line because the  ###
+### simulated campaign and the Pioneer one have different ones, and reproducing ###
+### either must not mean editing this file.                                     ###
+
 COLLECTIONS = ["entrenamiento", "prueba_inspeccion", "prueba_pasillos"]
 
 
@@ -252,6 +256,15 @@ if __name__ == "__main__":
                             choices=sorted(ALGORITHMS),
                             help="optimizer a evaluate (por default PSO)")
 
+    analyzer.add_argument("--tag", default="",
+                            help="suffix of the campaign to read, e.g. 2robots. "
+                                 "Must match the one train_selector.py was given, "
+                                 "or a set of weights is evaluated against the "
+                                 "rule it was not trained on, which scores badly "
+                                 "for a reason that has nothing to do with the "
+                                 "network.")
+    analyzer.add_argument("--collections", nargs="+", default=None,
+                            help="datasets to report, by file name without .csv")
     analyzer.add_argument("--curves", action="store_true",
                             help="draws the comparison of convergence")
 
@@ -260,9 +273,16 @@ if __name__ == "__main__":
 
     arguments = analyzer.parse_args()
 
+    key_of_campaign = ALGORITHMS[arguments.algorithm][2]
+    if arguments.tag:
+        key_of_campaign = "%s_%s" % (key_of_campaign, arguments.tag)
+
+    if arguments.collections:
+        globals()["COLLECTIONS"] = arguments.collections
+
     if arguments.curves:
         curves()
     elif arguments.matrices:
-        matrices(ALGORITHMS[arguments.algorithm][2])
+        matrices(key_of_campaign)
     else:
-        evaluate(ALGORITHMS[arguments.algorithm][2])
+        evaluate(key_of_campaign)

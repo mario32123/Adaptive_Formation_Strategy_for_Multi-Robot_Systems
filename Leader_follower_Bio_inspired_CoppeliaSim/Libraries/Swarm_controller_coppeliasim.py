@@ -187,7 +187,76 @@ SELECTOR_SOFTMAX = True
 ### has never seen. The previous value, 20 for the area, belonged to the old
 ### hand-written tables.
 
-NORMALIZATION_ENTRIES = [100.0, 10.0, 10.0]
+### Updated for the real building mapped with SLAM, 23.65 by 26.45 m. The
+### simulated floor was [100.0, 10.0, 10.0]; put those back together with
+### AREA_MAX_M2 and OPENING_MAX_M of Selector_Data.py to rerun the simulated
+### campaigns. The two files must always be changed together.
+
+NORMALIZATION_ENTRIES = [625.5, 26.45, 26.45]
+
+### Bounds of the arena, used when searching for a usable slot. The simulated
+### floor was the square (0, 10) on both axes, which is written here instead of
+### being buried in the search: the real map starts at negative coordinates, so
+### a hard-coded 0 silently rejected most of it.
+
+LIMITS_ARENA = (-5.49, 18.16, -15.40, 11.05)
+
+### Occupancy grid the descriptors are read from. When this is None the spans
+### come from the analytic rectangles of Scenery.py, which is what the simulated
+### campaigns use. Set it to a map yaml to run on a real building: the selector
+### then sees the same descriptors build_selector_dataset_pioneer.py labelled.
+
+MAP_OCCUPANCY = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "..", "..", "..",
+    "pioneer_aria_slam", "maps", "mapa_pioneer_2026_10_04_edit.yaml")
+
+_grid_occupancy = None
+
+
+def grid_of_the_map():
+    """
+    The occupancy grid, read once and kept.
+
+    Return:
+
+        (OccupancyGrid or None) = None when no map is configured
+    """
+    global _grid_occupancy
+
+    if MAP_OCCUPANCY is None:
+        return None
+
+    if _grid_occupancy is None:
+        import Libraries.Occupancy_Grid as OG
+        _grid_occupancy = OG.OccupancyGrid(MAP_OCCUPANCY, margin=0.0)
+
+    return _grid_occupancy
+
+
+def descriptors_at(x, y, rectangles):
+    """
+    The three selector inputs at a point, from the map when one is configured and
+    from the scene rectangles otherwise.
+
+    Argument order matches Free_Space.descriptors, which returns area first.
+
+    Arguments:
+
+        x, y       (Float)      = point in the map frame
+        rectangles (List Tuple) = fallback obstacles, for the simulated scenes
+
+    Return:
+
+        (Float, Float, Float) = area, span along x, span along y
+    """
+    grid = grid_of_the_map()
+
+    if grid is None:
+        return Free_Space.descriptors(x, y, rectangles)
+
+    span_x, span_y, area = grid.descriptors(x, y)
+
+    return area, span_x, span_y
 
 ### Start the simulation automatically after connecting. The scenes stop the  ###
 ### simulation when the last client disconnects, which would otherwise leave  ###
@@ -606,6 +675,55 @@ RADIUS_ROBOT_M = 0.11
 ### the segments that pass too close to a robot are then bent around it.
 
 DISTANCE_STEP_ROBOTS_M = 0.35
+
+### ------------------------------------------------------------------------ ###
+###  Which robot the distances are sized for                                  ###
+###                                                                           ###
+###  Every distance above was measured on the EVA, a disc of 0.11 m. A        ###
+###  Pioneer 3-AT is 0.280 m. Running the EVA numbers on a Pioneer puts the   ###
+###  swarm 0.30 m apart when the calibration campaign was built around        ###
+###  1.162 m, and lets two bodies 0.56 m wide close to a 0.22 m safety        ###
+###  distance, which is inside each other.                                    ###
+###                                                                           ###
+###  The spacing is the one the whole pilot is built on. The safety distance  ###
+###  is two body radii, which is contact. THRESHOLD_IR_M is tied to the       ###
+###  reactive layer rather than scaled blindly: an obstacle at 0.68 m from    ###
+###  the centre has 0.40 m of clearance, which is exactly where               ###
+###  INFLUENCE_AVOIDANCE_M starts to push, so the optimizer charges for what  ###
+###  the reactive layer is already reacting to and not for more.              ###
+###                                                                           ###
+###  SWARM_ROBOT=eva restores every value for the simulated campaigns.        ###
+### ------------------------------------------------------------------------ ###
+
+ROBOT_PROFILE = os.environ.get("SWARM_ROBOT",
+                               "pioneer" if MAP_OCCUPANCY else "eva")
+
+if ROBOT_PROFILE == "pioneer":
+
+    DISTANCE_FORMATION_M = 1.162
+    DISTANCE_SAFETY_M = 0.56
+    THRESHOLD_IR_M = 0.68
+
+    RADIUS_ROBOT_M = 0.280
+    CLEARANCE_STARTUP_PP_M = 0.40
+    DISTANCE_STEP_ROBOTS_M = 0.90
+
+    ### Derived from DISTANCE_FORMATION_M further up, so it has to be computed
+    ### again here or it keeps the EVA spacing while everything else moves.
+
+    DISTANCE_APPROXIMATION_M = 2 * DISTANCE_FORMATION_M
+
+    ### Membership in the swarm is a distance, and a distance means nothing
+    ### without the spacing it is measured in. 3.5 m is 11.7 spacings for the
+    ### EVA and only 3.0 for a Pioneer, so a follower that falls 3.6 m behind
+    ### stops being a follower and drifts away as a free agent. On the second
+    ### pilot run the follower was deliberately left 8 m behind and regrouped;
+    ### under the unscaled value it would not have. The ratio is kept instead
+    ### of the metres, and the environment can still override it.
+
+    RADIUS_SWARM_M = _read_float("SWARM_RADIUS",
+                                 3.5 * DISTANCE_FORMATION_M / 0.3)
+
 
 ### Extra rounds of MAX_ITER_WAYPOINT iterations granted at the last point of a
 ### route. Routes of 3 to 5 waypoints have segments of 2 m, longer than a robot
@@ -2255,9 +2373,21 @@ class Swarm_Controller:
         """"
         Distance from a point to the nearest obstacle, zero inside one.
 
+        Read from the occupancy grid when a map is configured, and from the
+        analytic rectangles otherwise, the same way descriptors_at chooses.
+
+        This is the only place the geometry of the scenery is consulted:
+        segment_free, slot_free, leg_surrounding and surround_robots all reach
+        the obstacles through here, so configuring MAP_OCCUPANCY moves every one
+        of them onto the real building at once. Until this was done the selector
+        read the real map while the avoidance read a simulated one, and a
+        mission in that state dodged obstacles that were not there while
+        ignoring the ones that were.
+
         Arguments:
 
-            rectangles (List Tuple) : obstacles as (x0, x1, y0, y1)
+            rectangles (List Tuple) : obstacles as (x0, x1, y0, y1), used only
+                                      when no map is configured
             x, y        (Float)      : point, in metres
 
         Return:
@@ -2265,6 +2395,11 @@ class Swarm_Controller:
             (Float) = clearance in metres
 
         """""
+
+        grid = grid_of_the_map()
+
+        if grid is not None:
+            return grid.clearance(x, y)
 
         return min(math.hypot(max(x0 - x, 0.0, x - x1), max(y0 - y, 0.0, y - y1))
                    for x0, x1, y0, y1 in rectangles)
@@ -2325,7 +2460,8 @@ class Swarm_Controller:
 
             for px, py in candidates:
 
-                if not (0.0 < px < 10.0 and 0.0 < py < 10.0):
+                if not (LIMITS_ARENA[0] < px < LIMITS_ARENA[1]
+                        and LIMITS_ARENA[2] < py < LIMITS_ARENA[3]):
                     continue
 
                 if self.clearance_a_obstacles(rectangles, px, py) < clearance:
@@ -2916,8 +3052,7 @@ class Swarm_Controller:
 
         rectangles = self.rectangles_of_the_scene(Scene)
 
-        entry_area, entry_x, entry_y = Free_Space.descriptors(
-            x_swarm, y_swarm, rectangles)
+        entry_area, entry_x, entry_y = descriptors_at(x_swarm, y_swarm, rectangles)
 
         ### A position that reads as occupied gives spans of zero, which is not a
         ### description of anything. It happens transiently when the swarm brushes
@@ -2968,7 +3103,7 @@ class Swarm_Controller:
 
         rectangles = self.rectangles_of_the_scene(Scene)
 
-        area, opening_x, opening_y = Free_Space.descriptors(x, y, rectangles)
+        area, opening_x, opening_y = descriptors_at(x, y, rectangles)
 
         if opening_x <= 0.0 or opening_y <= 0.0:
             return None
