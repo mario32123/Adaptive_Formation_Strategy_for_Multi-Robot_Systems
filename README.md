@@ -1,6 +1,6 @@
 # Adaptive Formation Strategy for Multi-Robot Systems
 
-Leader-follower formation control for multi-robot industrial inspection. A neural **Formation Selector** trained with Particle Swarm Optimization (PSO) picks the formation from three descriptors of the free space around the swarm, and a **Formation Controller**, solved with PSO at every control step, keeps that formation while each robot avoids obstacles and teammates. The swarm is evaluated in CoppeliaSim with the EVA differential-drive robot on industrial layouts with corridors, open areas and machines to inspect.
+Leader-follower formation control for multi-robot industrial inspection. A neural **Formation Selector** trained with Particle Swarm Optimization (PSO) picks the formation from three descriptors of the free space around the swarm, and a **Formation Controller**, solved with PSO at every control step, keeps that formation while each robot avoids obstacles and teammates. The swarm is evaluated in CoppeliaSim with the EVA differential-drive robot on industrial layouts with corridors, open areas and machines to inspect. This branch adds the physical implementation on three Pioneer 3-AT robots inspecting a building, in `Pioneer_Implementation/`.
 
 The three candidate formations are `n-gon`, `Line-x` and `Line-y`. A change of formation only changes the displacements that each follower keeps with respect to the robots ahead of it in the chain, so no control law has to be redesigned.
 
@@ -11,6 +11,7 @@ The three candidate formations are `n-gon`, `Line-x` and `Line-y`. A change of f
 | `Leader_follower_Bio_inspired_CoppeliaSim/` | The **Formation Controller** and everything that runs a mission. Simulation driver, control libraries, CoppeliaSim scenes, campaign runner, analysis and figure scripts. |
 | `Selector_Controller_Bio-inspired/` | The **Formation Selector**. Training of the network with PSO, its evaluation as a classifier, and the training datasets and results. |
 | `Path_Planning_Bio-inspired/` | The bio-inspired path planner that produces the route of the leader, with its own libraries, scenes and results. |
+| `Pioneer_Implementation/` | The **physical implementation** on a swarm of three Pioneer 3-AT robots under ROS 2 Humble: the ROS 2 package, the experiment launchers, a sample run of each experiment and the full documentation. Start at `Pioneer_Implementation/README.md`. |
 
 Inside the controller folder, `Libraries/` holds the pieces of the system. `Swarm_controller_coppeliasim.py` runs the control loop and reads the trained weights of the selector, `EVA_Class_bioinspired.py` is the robot, `Bioinspired_Algorithm.py` is the PSO used at every step, `Free_Space.py` computes the free-space descriptors, `Formation_Metrics.py` measures the formation, `Run_Record.py` records each run and `sensor_noise.py` injects the sensing, localization and actuation noise.
 
