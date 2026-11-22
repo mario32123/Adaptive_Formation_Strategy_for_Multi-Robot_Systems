@@ -1,0 +1,489 @@
+[INFO] [1794791029.566175559] [inspection_mission]: Teammate distances restated for the bigger body: bending from 1.05 m and hard at 0.90 m between centres, against a 1.162 m slot.
+[INFO] [1794791029.566926554] [inspection_mission]: Avoidance body: 0.280 m -> 0.425 m, the disc that contains the 0.64 by 0.56 m footprint at any heading, so the law and the contact gate measure the same robot.
+[INFO] [1794791029.567488424] [inspection_mission]: Avoidance: heading_with_avoidance, profile pioneer, teammates from 0.20 m of clearance and hard at 0.05 m, walls from 0.40 m.
+[INFO] [1794791029.577666471] [inspection_mission]: Control law: Swarm_Controller_Bioinspired, profile pioneer, spacing 1.162 m, safety 0.560 m, obstacle threshold 0.680 m.
+[INFO] [1794791029.583908281] [inspection_mission]: Formation Selector loaded from Formation_Selector_PSO_3robots.csv, best run cost 4.769e-02.
+[INFO] [1794791029.595042667] [inspection_mission]: Formation Selector reloaded for 2 robots from Formation_Selector_PSO_2robots.csv, best run cost 5.600e-02. (the run starts with 2 robots)
+[INFO] [1794791029.595590775] [inspection_mission]: Leader leia is teleoperated. Driven by this node, from the leader outwards: labrovis. Spacing 1.162 m, 2 robots in the chain.
+[INFO] [1794791029.744295548] [inspection_mission]: Tour: 3 legs, 40.1 m per cycle, planned with pso.
+[INFO] [1794791029.745586395] [inspection_mission]:    1  automation_laboratory  -> laboratorio_3            13.4 m, fits Line_y 66%, Line_x 5%
+[INFO] [1794791029.746340044] [inspection_mission]:    2  laboratorio_3          -> vision_and_robotics      17.0 m, fits Line_y 60%, Line_x 10%, n-gone 10%
+[INFO] [1794791029.746930027] [inspection_mission]:    3  vision_and_robotics    -> automation_laboratory     9.8 m, fits Line_y 15%, Line_x 7%
+[INFO] [1794791029.747548713] [inspection_mission]: Starting at automation_laboratory. It will leave on leg 1, and the cycle repeats from there.
+[INFO] [1794791029.818265212] [inspection_mission]: Mission: station station_1 of automation_laboratory, 3 points, 20 s of inspection once the last robot is in place.
+[INFO] [1794791029.819412937] [inspection_mission]:    leia      -> south_west     (11.14, -4.32) facing 176 deg
+[INFO] [1794791029.820451257] [inspection_mission]:    labrovis  -> north_west     (10.81, -2.50) facing 174 deg
+[INFO] [1794791029.821280202] [inspection_mission]: Followers are placed in the station's order every time: labrovis. In a line the near slot is filled first, so the robot behind has to reach a slot on the far side of it: watch for one holding a body length short. -p regroup_order:=outermost_first reverses it.
+[WARN] [1794791030.434528161] [inspection_mission]: cic is held in reserve but has no pose, so it cannot be admitted. Check that its stack is up and that it has been given a position estimate.
+[INFO] [1794791041.006860966] [inspection_mission]: The loop stopped for 1.6 s, which is longer than the 1.5 s a pose stays good for, so every pose reads as missing. Nothing is concluded from it and the watch starts again.
+[WARN] [1794791041.212214120] [inspection_mission]: cic is held in reserve but has no pose, so it cannot be admitted. Check that its stack is up and that it has been given a position estimate.
+[INFO] [1794791050.790178179] [inspection_mission]: On the automation_laboratory dispatch point in n-gone. Holding the close-up for 30 s before dispatching, so the formation can settle.
+[WARN] [1794791078.570726254] [inspection_mission]: labrovis has not moved for 8 s with its target 0.56 m away: turning to face the target
+[INFO] [1794791080.870513639] [inspection_mission]: Held 30 s and closed up in n-gone. Dispatching.
+[INFO] [1794791080.871002375] [inspection_mission]: Dispatching on the leader's arrival. Not in formation: labrovis. They are sent to their own points one at a time, so the shape they are standing in now does not have to be right.
+
+  THE LEADER IS ON THE DISPATCH POINT, 0.32 m from it.
+  Stop driving it. The mission will send the robots to their
+  inspection points one at a time, the leader first.
+  From here the tour runs on its own: it will drive the
+  leader to every later station itself, and only stop to
+  ask for the tape.
+  Press enter to begin, or Ctrl+C to stay in formation: [INFO] [1794791084.117508017] [inspection_mission]: --- dispatch ---
+[INFO] [1794791084.119294891] [inspection_mission]: The loop stopped for 3.3 s, which is longer than the 1.5 s a pose stays good for, so every pose reads as missing. Nothing is concluded from it and the watch starts again.
+[INFO] [1794791101.564563253] [inspection_mission]: leia is on south_west
+[INFO] [1794791116.965234281] [inspection_mission]: labrovis is on north_west
+[INFO] [1794791117.064483010] [inspection_mission]: --- inspect ---
+[INFO] [1794791117.164297040] [inspection_mission]: Everyone is in place (2 robots). Inspecting for 20 s.
+
+  TAPE, with the swarm on its inspection points.
+  Measure FROM THE CENTRE OF ONE LIDAR TO THE CENTRE OF THE OTHER.
+  Enter whole centimetres, or just enter to skip.
+
+  leia to labrovis, lidar to lidar. The swarm says 179.1 cm.
+  tape (cm):   noted: 195.0 cm, which is +15.9 cm against the swarm
+[INFO] [1794791121.933761091] [inspection_mission]: The loop stopped for 4.8 s, which is longer than the 1.5 s a pose stays good for, so every pose reads as missing. Nothing is concluded from it and the watch starts again.
+[INFO] [1794791141.964382102] [inspection_mission]: south_east has nobody left to inspect it. Sending labrovis there before the swarm regroups.
+[INFO] [1794791141.964874574] [inspection_mission]: --- dispatch ---
+[INFO] [1794791158.464792981] [inspection_mission]: labrovis is on south_east
+[INFO] [1794791158.564396889] [inspection_mission]: --- inspect ---
+[INFO] [1794791158.664519207] [inspection_mission]: Everyone is in place (2 robots). Inspecting for 20 s.
+
+  TAPE, with the swarm on its inspection points.
+  Measure FROM THE CENTRE OF ONE LIDAR TO THE CENTRE OF THE OTHER.
+  Enter whole centimetres, or just enter to skip.
+
+  leia to labrovis, lidar to lidar. The swarm says 164.5 cm.
+  tape (cm):   noted: 155.0 cm, which is -9.5 cm against the swarm
+[INFO] [1794791180.863733410] [inspection_mission]: The loop stopped for 22.2 s, which is longer than the 1.5 s a pose stays good for, so every pose reads as missing. Nothing is concluded from it and the watch starts again.
+[INFO] [1794791200.864635741] [inspection_mission]: --- return ---
+[INFO] [1794791222.564691903] [inspection_mission]: --- regroup ---
+[INFO] [1794791222.664269435] [inspection_mission]: Regrouping in Line_y behind the leader, which faces 109 deg, so the chain runs to +x and -y.
+[INFO] [1794791240.665760313] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791240.764151705] [inspection_mission]: Regrouped in Line_y. Leaving automation_laboratory on leg 1.
+[INFO] [1794791240.764664449] [inspection_mission]: Leg 1: automation_laboratory to laboratorio_3, 13.4 m over 39 waypoints, tightest 0.43 m.
+[INFO] [1794791240.765116888] [inspection_mission]:    the chain follows the route's direction: Line_y where it runs north to south, Line_x where it runs east to west. The leg pinches to 0.43 m, which only an aligned chain clears.
+[INFO] [1794791240.765592986] [inspection_mission]: --- reform ---
+[INFO] [1794791240.864582495] [inspection_mission]: Formed in Line_y. Driving leg 1.
+[INFO] [1794791240.865032115] [inspection_mission]: --- route ---
+[INFO] [1794791247.265112965] [inspection_mission]: Selector asks for Line_y; the route runs east to west here, so the chain is held at Line_x.
+[INFO] [1794791247.664211830] [inspection_mission]: Formation Line_y -> Line_x.
+[INFO] [1794791250.164654577] [inspection_mission]: Selector asks for Line_y; its slots are inside a wall here, so the chain is held at Line_x.
+[WARN] [1794791250.964613894] [inspection_mission]: cic is 3.99 m from the leader but 6.12 m from the Line_x slot it would take, at (13.85, 0.28), against a 1.20 m limit. It is near the swarm and not near a place in it, so it waits.
+[WARN] [1794791261.065013581] [inspection_mission]: cic is 3.18 m from the leader but 5.35 m from the Line_x slot it would take, at (13.21, 0.82), against a 1.20 m limit. It is near the swarm and not near a place in it, so it waits.
+[WARN] [1794791271.164381561] [inspection_mission]: cic is 2.66 m from the leader but 4.83 m from the Line_x slot it would take, at (12.71, 1.00), against a 1.20 m limit. It is near the swarm and not near a place in it, so it waits.
+[INFO] [1794791275.666153157] [inspection_mission]: Selector asks for n-gone; its slots are inside a wall here, so the chain is held at Line_x.
+[INFO] [1794791280.764792802] [inspection_mission]: Selector asks for n-gone; its slots are inside a wall here, so the chain is held at Line_x.
+[WARN] [1794791281.264077904] [inspection_mission]: cic is 2.26 m from the leader but 4.41 m from the Line_x slot it would take, at (12.31, 1.09), against a 1.20 m limit. It is near the swarm and not near a place in it, so it waits.
+[INFO] [1794791285.864860439] [inspection_mission]: Selector asks for n-gone; its slots are inside a wall here, so the chain is held at Line_x.
+[WARN] [1794791291.264344886] [inspection_mission]: cic is 1.57 m from the leader but 3.55 m from the Line_x slot it would take, at (11.40, 1.07), against a 1.20 m limit. It is near the swarm and not near a place in it, so it waits.
+[INFO] [1794791291.464439689] [inspection_mission]: Selector asks for n-gone; the route runs east to west here, so the chain is held at Line_x.
+[INFO] [1794791292.164782615] [inspection_mission]: Formation Line_x -> Line_y.
+[INFO] [1794791296.465355133] [inspection_mission]: Selector asks for n-gone; the route runs north to south here, so the chain is held at Line_y.
+[WARN] [1794791301.265071162] [inspection_mission]: cic is 1.90 m from the leader but 4.20 m from the Line_y slot it would take, at (8.42, -1.92), against a 1.20 m limit. It is near the swarm and not near a place in it, so it waits.
+[INFO] [1794791310.467312780] [inspection_mission]: The chain mirrors: sign_y +1 -> -1 after 1.20 m, so the followers change sides.
+[WARN] [1794791310.569246053] [inspection_mission]: cic joins the swarm now, at the tail, 2.57 m from the leader in automation_laboratory with sigma 0.08 m. It was parked at (8.05, 2.26), 0.27 m from the Line_y slot at (8.17, 2.02) that it takes. The chain is 3 robots from here and the selector moves to the network trained for that size.
+[INFO] [1794791310.585395185] [inspection_mission]: Formation Selector reloaded for 3 robots from Formation_Selector_PSO_3robots.csv, best run cost 4.769e-02. (cic joined)
+[INFO] [1794791310.586903217] [inspection_mission]: Crew rebuilt (cic joined): leader leia, followers labrovis, cic. 3 robots in the chain, was 2.
+[INFO] [1794791310.591723954] [inspection_mission]: Holding the leader: cic is behind.
+[INFO] [1794791314.173254095] [inspection_mission]: Holding the leader: cic is behind.
+[INFO] [1794791318.674650585] [inspection_mission]: Holding the leader: cic is behind.
+[INFO] [1794791321.675480716] [inspection_mission]: Holding the leader: cic is behind.
+[INFO] [1794791324.675644818] [inspection_mission]: Holding the leader: cic is behind.
+[WARN] [1794791393.813165034] [inspection_mission]: laboratorio_3 raises the localisation limit to 0.70 m, from 0.35, because one of its axes cannot be seen. While this applies the across-corridor estimate is not checked any tighter.
+[INFO] [1794791393.813736792] [inspection_mission]: Leg 1 done. laboratorio_3 is the station now: drive on to its dispatch point or let the mission offer to start.
+[INFO] [1794791393.814279634] [inspection_mission]:    leia      -> middle_east    (8.74, -13.00)
+[INFO] [1794791393.814718475] [inspection_mission]:    labrovis  -> south_centre   (7.89, -13.95)
+[INFO] [1794791393.815302975] [inspection_mission]:    cic       -> middle_west    (7.83, -11.66)
+[INFO] [1794791393.815792297] [inspection_mission]: --- formation ---
+[INFO] [1794791393.874622689] [inspection_mission]: On the laboratorio_3 dispatch point in Line_y. Holding the close-up for 30 s before dispatching, so the formation can settle.
+[INFO] [1794791423.972124162] [inspection_mission]: Held 30 s and closed up in Line_y. Dispatching.
+[INFO] [1794791423.973429591] [inspection_mission]: On the laboratorio_3 dispatch point, 0.30 m from it. Dispatching.
+[INFO] [1794791423.974434980] [inspection_mission]: --- dispatch ---
+[INFO] [1794791448.964889226] [inspection_mission]: leia is on middle_east
+[INFO] [1794791485.467916191] [inspection_mission]: labrovis is on south_centre
+[INFO] [1794791516.866126213] [inspection_mission]: cic is on middle_west
+[INFO] [1794791516.965034334] [inspection_mission]: --- inspect ---
+[INFO] [1794791517.064580811] [inspection_mission]: Everyone is in place (3 robots). Inspecting for 20 s.
+
+  TAPE, with the swarm on its inspection points.
+  Measure FROM THE CENTRE OF ONE LIDAR TO THE CENTRE OF THE OTHER.
+  Enter whole centimetres, or just enter to skip.
+
+  leia to labrovis, lidar to lidar. The swarm says 142.2 cm.
+  tape (cm):   noted: 130.0 cm, which is -12.2 cm against the swarm
+
+  labrovis to cic, lidar to lidar. The swarm says 244.7 cm.
+  tape (cm):   noted: 244.0 cm, which is -0.7 cm against the swarm
+[INFO] [1794791545.729747863] [inspection_mission]: The loop stopped for 28.7 s, which is longer than the 1.5 s a pose stays good for, so every pose reads as missing. Nothing is concluded from it and the watch starts again.
+[INFO] [1794791565.764651143] [inspection_mission]: --- return ---
+[INFO] [1794791592.665262916] [inspection_mission]: --- regroup ---
+[INFO] [1794791592.766053016] [inspection_mission]: Regrouping in Line_y behind the leader, which faces 107 deg, so the chain runs to +x and -y.
+[INFO] [1794791639.366063830] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791650.764948794] [inspection_mission]: cic is in its Line_y slot
+[INFO] [1794791650.864896829] [inspection_mission]: Regrouped in Line_y. Leaving laboratorio_3 on leg 2.
+[INFO] [1794791650.865719278] [inspection_mission]: Leg 2: laboratorio_3 to vision_and_robotics, 17.0 m over 49 waypoints, tightest 0.40 m.
+[INFO] [1794791650.866268426] [inspection_mission]:    the chain follows the route's direction: Line_y where it runs north to south, Line_x where it runs east to west. The leg pinches to 0.40 m, which only an aligned chain clears.
+[INFO] [1794791650.867053918] [inspection_mission]: --- reform ---
+[INFO] [1794791650.965910028] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791651.065883256] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791651.165210975] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791651.264988051] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791651.366418454] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791651.465719509] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791651.565578732] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791651.665016732] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791651.765749082] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791651.865622323] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791651.966097352] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791652.067583336] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791652.165070202] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791652.264773660] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791652.368299785] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791652.465349451] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791652.566160321] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791652.665765849] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791652.766756796] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791652.865334824] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791652.965376441] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791653.065883819] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791653.165212477] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791653.265755155] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791653.365776180] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791653.467158406] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791653.565942367] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791653.665834057] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791653.765226647] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791653.865216686] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791653.965467552] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791654.065164897] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791654.164913133] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791654.266094346] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791654.365733936] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791654.465875373] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791654.565198931] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791654.665921443] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791654.765449348] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791654.865847689] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791654.965890874] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791655.065194430] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791655.165596595] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791655.265302863] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791655.365865446] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791655.465751253] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791655.565460953] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791655.665699268] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791655.765030377] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791655.865210839] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791655.966302528] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791656.065221806] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791656.165440117] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791656.266498369] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791656.365608854] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791656.465653805] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791656.565104541] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791656.665022216] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791656.765014706] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791656.865938525] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791656.965784521] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791657.066813945] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791657.165669487] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791657.267593369] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791657.366413513] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791657.465127855] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791657.565637489] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791657.665366701] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791657.766294638] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791657.865334033] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791657.965528027] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791658.065406872] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791658.165714414] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791658.264978453] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791658.364922015] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791658.466131271] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791658.565575046] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791658.665554299] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791658.765262136] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791658.865586837] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791658.965594037] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791659.065632221] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791659.165201212] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791659.267444852] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791659.365335727] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791659.465262619] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791659.565322082] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791659.665366052] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791659.765435123] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791659.865545182] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791659.964992094] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791660.065524477] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791660.165802210] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791660.265109688] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791660.366711263] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791660.465350201] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791660.565314942] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791660.665176627] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791660.765440339] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791660.865206721] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791660.965488965] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791661.066129736] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791661.165700905] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791661.265483976] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791661.366316556] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791661.466379449] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791661.565606793] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791661.665671255] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791661.765010823] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791661.866334049] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791661.965278139] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791662.064869107] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791662.165715408] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791662.266434980] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791662.365374268] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791662.465542525] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791662.566974936] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791662.665763482] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791662.765785701] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791662.865446354] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791662.965437798] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791663.065315645] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791663.166085890] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791663.265321663] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791663.366778479] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791663.466715624] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791663.565706662] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791663.665629791] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791663.765193315] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791663.865883092] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791663.966121916] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791664.065020627] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791664.168989974] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791664.265512587] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791664.365730143] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791664.466372188] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791664.565222677] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791664.665420435] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791664.765669845] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791664.866804301] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791664.966581686] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791665.066518439] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791665.166329835] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791665.268013058] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791665.365203033] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791665.465437741] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791665.565288048] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791665.664916554] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791665.765485874] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791665.865756259] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791665.965337719] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791666.065467065] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791666.165203874] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791666.264835614] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791666.366375544] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791666.465279744] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791666.565299610] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791666.664993098] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791666.765459604] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791666.865336472] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791666.964847756] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791667.065615844] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791667.171560322] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791667.291297399] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791667.417007996] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791667.521467793] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791667.626202513] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791667.722720519] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791667.925153208] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791668.019966497] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791668.149058596] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791668.245040380] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791668.273381935] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791668.372416882] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791668.469677621] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791668.568149687] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791668.669478304] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791668.767766892] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791668.868169026] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791668.967754025] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791669.067737170] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791669.170379034] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791669.267641023] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791669.367448717] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791669.467459208] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791669.568165427] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791669.667564389] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791669.768478894] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791669.870460906] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791669.968445870] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791670.069553470] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791670.169032218] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791670.268593986] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791670.367050021] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791670.469669930] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791670.572042345] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791670.667673913] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791670.767678230] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791670.867900047] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791670.967373110] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791671.067427808] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791671.168184211] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791671.268807213] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791671.370679740] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791671.468841625] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791671.569422676] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791671.668288619] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791671.767343932] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791671.868213644] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791671.967618683] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791672.067994877] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791672.168162294] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791672.267930684] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791672.367634871] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791672.468588780] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791672.568288360] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791672.667528534] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791672.767424542] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791672.866972784] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791672.973184831] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791673.067968452] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791673.167622552] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791673.268405519] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791673.368010807] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791673.468229291] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791673.568144706] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791673.668246844] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791673.767405174] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791673.867719029] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791673.968663430] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791674.068153548] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791674.168669221] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791674.273136265] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791674.367335311] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791674.467818638] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791674.566984613] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791674.667939697] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791674.769531110] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791674.868242187] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791674.969054460] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791675.067516670] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791675.167410031] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791675.268049696] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791675.367499921] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791675.467710564] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791675.567449450] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791675.669310117] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791675.767733708] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791675.868106178] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791675.967386441] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791676.067128169] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791676.168081391] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794791676.271475245] [inspection_mission]: labrovis re-forming: 0.25 m to go
+[INFO] [1794791679.376513362] [inspection_mission]: labrovis re-forming: 0.26 m to go
+[INFO] [1794791682.470880885] [inspection_mission]: labrovis re-forming: 0.19 m to go
+[INFO] [1794791682.967124491] [inspection_mission]: Formed in Line_y. Driving leg 2.
+[INFO] [1794791682.968125562] [inspection_mission]: --- route ---
+[INFO] [1794791683.065280085] [inspection_mission]: The chain mirrors: sign_y +1 -> -1 after 2.31 m, so the followers change sides.
+[INFO] [1794791690.479390760] [inspection_mission]: Holding the leader: cic is behind.
+[INFO] [1794791694.980880711] [inspection_mission]: Holding the leader: cic is behind.
+[INFO] [1794791698.679542908] [inspection_mission]: Holding the leader: cic is behind.
+[INFO] [1794791704.165748653] [inspection_mission]: The chain mirrors: sign_y -1 -> +1 after 1.21 m, so the followers change sides.
+[INFO] [1794791770.280790738] [inspection_mission]: Holding the leader: cic is behind.
+[INFO] [1794791793.166687350] [inspection_mission]: Selector asks for n-gone; its slots are inside a wall here, so the chain is held at Line_y.
+[INFO] [1794791798.265850833] [inspection_mission]: Selector asks for n-gone; its slots are inside a wall here, so the chain is held at Line_y.
+[INFO] [1794791802.166398890] [inspection_mission]: Selector asks for Line_y; the route runs east to west here, so the chain is held at Line_x.
+[INFO] [1794791802.566742551] [inspection_mission]: Formation Line_y -> Line_x.
+[INFO] [1794791803.367228678] [inspection_mission]: Selector asks for n-gone; its slots are inside a wall here, so the chain is held at Line_x.
+[INFO] [1794791803.587066365] [inspection_mission]: Holding the leader: cic is behind.
+[INFO] [1794791807.266774594] [inspection_mission]: Selector asks for n-gone; the route runs east to west here, so the chain is held at Line_x.
+[INFO] [1794791812.366914207] [inspection_mission]: Selector asks for n-gone; the route runs east to west here, so the chain is held at Line_x.
+[INFO] [1794791820.565709561] [inspection_mission]: Selector asks for n-gone; its slots are inside a wall here, so the chain is held at Line_x.
+[INFO] [1794791823.467231784] [inspection_mission]: Selector asks for Line_x; the route runs north to south here, so the chain is held at Line_y.
+[INFO] [1794791823.867340456] [inspection_mission]: Formation Line_x -> Line_y.
+[INFO] [1794791825.569317631] [inspection_mission]: Selector asks for n-gone; its slots are inside a wall here, so the chain is held at Line_y.
+[INFO] [1794791830.667617511] [inspection_mission]: Selector asks for n-gone; its slots are inside a wall here, so the chain is held at Line_y.
+[INFO] [1794791835.767672472] [inspection_mission]: Selector asks for n-gone; its slots are inside a wall here, so the chain is held at Line_y.
+[INFO] [1794791837.566196706] [inspection_mission]: The chain mirrors: sign_y +1 -> -1 after 1.20 m, so the followers change sides.
+[INFO] [1794791837.569116354] [inspection_mission]: Selector asks for n-gone; the route runs east to west here, so the chain is held at Line_x.
+[INFO] [1794791837.786189896] [inspection_mission]: Holding the leader: cic is behind.
+[INFO] [1794791837.969221614] [inspection_mission]: Formation Line_y -> Line_x.
+[INFO] [1794791840.767764580] [inspection_mission]: Selector asks for n-gone; its slots are inside a wall here, so the chain is held at Line_x.
+[INFO] [1794791840.900284883] [inspection_mission]: Holding the leader: cic is behind.
+[INFO] [1794791843.992191337] [inspection_mission]: Holding the leader: cic is behind.
+[INFO] [1794791845.867527119] [inspection_mission]: Selector asks for n-gone; its slots are inside a wall here, so the chain is held at Line_x.
+[INFO] [1794791848.291520892] [inspection_mission]: Holding the leader: cic is behind.
+[INFO] [1794791850.876663221] [inspection_mission]: Selector asks for n-gone; its slots are inside a wall here, so the chain is held at Line_x.
+[INFO] [1794791853.487492336] [inspection_mission]: Holding the leader: cic is behind.
+[INFO] [1794791855.967569607] [inspection_mission]: Selector asks for n-gone; its slots are inside a wall here, so the chain is held at Line_x.
+[INFO] [1794791861.066009018] [inspection_mission]: Selector asks for n-gone; its slots are inside a wall here, so the chain is held at Line_x.
+[INFO] [1794791861.484424076] [inspection_mission]: Holding the leader: cic is behind.
+[INFO] [1794791864.765876799] [inspection_mission]: Selector asks for n-gone; the route runs east to west here, so the chain is held at Line_x.
+[INFO] [1794791865.781446862] [inspection_mission]: Leg 2 done. vision_and_robotics is the station now: drive on to its dispatch point or let the mission offer to start.
+[INFO] [1794791865.782627141] [inspection_mission]:    leia      -> south_east     (5.61, -1.57)
+[INFO] [1794791865.783704618] [inspection_mission]:    labrovis  -> north_centre   (4.15, 1.64)
+[INFO] [1794791865.784646330] [inspection_mission]:    cic       -> south_west     (1.93, -1.57)
+[INFO] [1794791865.785640720] [inspection_mission]: --- formation ---
+[INFO] [1794791865.817177302] [inspection_mission]: On the vision_and_robotics dispatch point in Line_x. Holding the close-up for 30 s before dispatching, so the formation can settle.
+[INFO] [1794791866.171179919] [inspection_mission]: Formation Line_x -> n-gone.
+[INFO] [1794791895.886829162] [inspection_mission]: Held 30 s and closed up in n-gone. Dispatching.
+[INFO] [1794791895.888644235] [inspection_mission]: On the vision_and_robotics dispatch point, 0.28 m from it. Dispatching.
+[INFO] [1794791895.890007969] [inspection_mission]: --- dispatch ---
+[INFO] [1794791912.366903226] [inspection_mission]: leia is on south_east
+[INFO] [1794791921.769125742] [inspection_mission]: labrovis is on north_centre
+[INFO] [1794791947.866534905] [inspection_mission]: cic is on south_west
+[INFO] [1794791947.966938986] [inspection_mission]: --- inspect ---
+[INFO] [1794791948.066334022] [inspection_mission]: Everyone is in place (3 robots). Inspecting for 20 s.
+
+  TAPE, with the swarm on its inspection points.
+  Measure FROM THE CENTRE OF ONE LIDAR TO THE CENTRE OF THE OTHER.
+  Enter whole centimetres, or just enter to skip.
+
+  leia to labrovis, lidar to lidar. The swarm says 379.5 cm.
+  tape (cm):   noted: 385.0 cm, which is +5.5 cm against the swarm
+
+  labrovis to cic, lidar to lidar. The swarm says 425.7 cm.
+  tape (cm):   noted: 415.0 cm, which is -10.7 cm against the swarm
+[INFO] [1794791956.661081048] [inspection_mission]: The loop stopped for 8.6 s, which is longer than the 1.5 s a pose stays good for, so every pose reads as missing. Nothing is concluded from it and the watch starts again.
+[INFO] [1794791976.665602077] [inspection_mission]: --- return ---
+[INFO] [1794792005.867283164] [inspection_mission]: --- regroup ---
+[INFO] [1794792005.965244749] [inspection_mission]: The room asks for n-gone; forming Line_y instead, which is what the next leg needs.
+[INFO] [1794792005.966292289] [inspection_mission]: Regrouping in Line_y behind the leader, which faces 53 deg, so the chain runs to -x and -y.
+[INFO] [1794792028.769584783] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794792051.767013979] [inspection_mission]: cic is in its Line_y slot
+[INFO] [1794792051.866006042] [inspection_mission]: Regrouped in Line_y. Leaving vision_and_robotics on leg 3.
+[INFO] [1794792051.867049126] [inspection_mission]: Leg 3: vision_and_robotics to automation_laboratory, 9.8 m over 28 waypoints, tightest 0.40 m.
+[INFO] [1794792051.868053814] [inspection_mission]:    the chain follows the route's direction: Line_y where it runs north to south, Line_x where it runs east to west. The leg pinches to 0.40 m, which only an aligned chain clears.
+[INFO] [1794792051.869699063] [inspection_mission]: --- reform ---
+[INFO] [1794792051.966145969] [inspection_mission]: Formed in Line_y. Driving leg 3.
+[INFO] [1794792051.967128071] [inspection_mission]: --- route ---
+[INFO] [1794792052.066223047] [inspection_mission]: Selector asks for n-gone; the route runs north to south here, so the chain is held at Line_y.
+[INFO] [1794792055.271511553] [inspection_mission]: Formation Line_y -> Line_x.
+[INFO] [1794792055.981459239] [inspection_mission]: Holding the leader: cic is behind.
+[INFO] [1794792057.166799168] [inspection_mission]: Selector asks for n-gone; the route runs east to west here, so the chain is held at Line_x.
+[INFO] [1794792060.880824711] [inspection_mission]: Holding the leader: cic is behind.
+[INFO] [1794792062.266083975] [inspection_mission]: Selector asks for n-gone; the route runs east to west here, so the chain is held at Line_x.
+[INFO] [1794792064.578057759] [inspection_mission]: Holding the leader: cic is behind.
+[INFO] [1794792066.466161682] [inspection_mission]: Selector asks for n-gone; its slots are inside a wall here, so the chain is held at Line_x.
+[INFO] [1794792077.967682023] [inspection_mission]: Selector asks for n-gone; its slots are inside a wall here, so the chain is held at Line_x.
+[INFO] [1794792082.666036250] [inspection_mission]: Selector asks for n-gone; the route runs east to west here, so the chain is held at Line_x.
+[INFO] [1794792085.566434878] [inspection_mission]: Selector asks for n-gone; its slots are inside a wall here, so the chain is held at Line_x.
+[INFO] [1794792090.666001721] [inspection_mission]: Selector asks for n-gone; its slots are inside a wall here, so the chain is held at Line_x.
+[INFO] [1794792095.667087648] [inspection_mission]: Selector asks for n-gone; its slots are inside a wall here, so the chain is held at Line_x.
+[INFO] [1794792099.984094737] [inspection_mission]: Holding the leader: cic is behind.
+[INFO] [1794792100.766936372] [inspection_mission]: Selector asks for n-gone; its slots are inside a wall here, so the chain is held at Line_x.
+[INFO] [1794792103.085696111] [inspection_mission]: Holding the leader: cic is behind.
+[INFO] [1794792106.156585457] [inspection_mission]: Selector asks for n-gone; its slots are inside a wall here, so the chain is held at Line_x.
+[INFO] [1794792116.566029176] [inspection_mission]: The chain mirrors: sign_y +1 -> -1 after 1.20 m, so the followers change sides.
+[INFO] [1794792118.466840220] [inspection_mission]: Selector asks for Line_x; the route runs north to south here, so the chain is held at Line_y.
+[INFO] [1794792118.865870967] [inspection_mission]: Formation Line_x -> Line_y.
+[INFO] [1794792118.966070522] [inspection_mission]: Selector asks for Line_x; its slots are inside a wall here, so the chain is held at Line_y.
+[INFO] [1794792139.683249942] [inspection_mission]: Holding the leader: cic is behind.
+[INFO] [1794792140.367566564] [inspection_mission]: Selector asks for n-gone; its slots are inside a wall here, so the chain is held at Line_y.
+[INFO] [1794792145.467331509] [inspection_mission]: Selector asks for n-gone; its slots are inside a wall here, so the chain is held at Line_y.
+[INFO] [1794792150.566663188] [inspection_mission]: Selector asks for n-gone; its slots are inside a wall here, so the chain is held at Line_y.
+[INFO] [1794792150.871770141] [inspection_mission]: Leg 3 done. automation_laboratory is the station now: drive on to its dispatch point or let the mission offer to start.
+[INFO] [1794792150.873011283] [inspection_mission]:    leia      -> south_west     (11.14, -4.32)
+[INFO] [1794792150.874657663] [inspection_mission]:    labrovis  -> north_west     (10.81, -2.50)
+[INFO] [1794792150.876367854] [inspection_mission]:    cic       -> south_east     (12.52, -4.34)
+[INFO] [1794792150.877906937] [inspection_mission]: --- formation ---
+[INFO] [1794792150.912188687] [inspection_mission]: Tour complete: 3 legs, 40.1 m, back on the automation_laboratory dispatch point 0.34 m from where it was measured. Stopping here, with the leader placed for the next run.
+[INFO] [1794792150.913457218] [inspection_mission]: --- done ---
+[INFO] [1794792151.635719225] [inspection_mission]: 17830 samples written to formation_data/join_4.csv

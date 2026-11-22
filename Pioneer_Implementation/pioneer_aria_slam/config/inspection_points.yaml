@@ -1,0 +1,860 @@
+# Inspection stations measured in the building.
+#
+# Why this file exists
+# --------------------
+# The simulated campaigns take their inspection points from Scenery.py, where
+# they are the ends of machines in an invented factory. Nothing here
+# corresponds to them, so until these were recorded the swarm had somewhere to
+# drive and nowhere to arrive. Section 6.2 of docs/two_robot_pilot_protocol.md
+# names this as one of the pieces missing before campaign C can run at all.
+#
+# What a station is
+# -----------------
+# One place the swarm works, made of two things, which is the shape the mission
+# has in the controller:
+#
+#   points    one per robot. Each robot goes to its own, holds it for
+#             inspect_seconds, and that is the inspection.
+# The three slot clearances
+# -----------------------------
+# Each dispatch and regroup pose carries three, because one number was not
+# enough and the single one this file used to hold was ambiguous enough to be
+# wrong. Checked on 2026-11-01, four of the six did not reproduce: two measured
+# Line_y while the line above them named n-gone, and two depended on a sign
+# convention that was never written down.
+#
+# The slots are laid out on the map axes and which side counts as behind comes
+# from a pair of signs, so one pose has four possible chains. Where the signs
+# come from differs by phase, which is the part that made a single number
+# meaningless:
+#
+#   regroup    from the leader's heading, read once on arriving. One chain, so
+#              worst_follower_slot_m is the only one that matters.
+#   dispatch   from the sense the leader is ADVANCING, which update_direction
+#              tracks while the swarm travels. It depends on how the leader
+#              arrived, not where it ends up pointing, so any of the four can
+#              happen and worst_follower_slot_m_any_approach is the one to
+#              plan against.
+#
+#   worst_follower_slot_m                the signs this pose's own heading gives
+#   worst_follower_slot_m_any_approach   the worst of all four sign pairs
+#   best_follower_slot_m                 the best of all four
+#
+# A robot needs 0.28 m for its body and about 0.45 m to stand and turn in
+# comfort, so a figure below 0.28 m means that chain puts a robot inside a wall.
+#
+#   regroup   where the LEADER goes afterwards. The followers do not have a
+#             regroup point of their own: their places come from the formation
+#             the selector asks for around the leader when it arrives, which is
+#             why a regroup point is only valid if all three formations fit
+#             around it. That is checked below for each one, and it is not a
+#             formality: in campaign A three different leader positions had to
+#             be rejected before one admitted every formation.
+#
+# How they were taken
+# -------------------
+# A robot was driven to the place by hand and its pose read from AMCL, so a
+# point is a pose the swarm has actually reached, not a coordinate picked off a
+# map. Recorded on 2026-10-30 against mapa_pioneer_2026_10_04_edit.yaml, with
+# the lidar mounting corrected that same day; a point taken before that
+# correction would be the lidar's pose and not the robot's, 0.15 m out.
+#
+# Each pose carries what it was worth when it was taken: the covariance AMCL
+# reported, and the mean distance from its laser returns to the nearest wall of
+# the map, which is the error itself rather than the filter's opinion of it.
+#
+# `recorded_with` is which robot happened to take the point, kept for
+# provenance. It does not fix who goes there: the assignment is the mission's
+# to make when the swarm arrives.
+
+vision_and_robotics:
+
+  map: mapa_pioneer_2026_10_04_edit.yaml
+  frame: map
+  recorded: 2026-10-30
+
+  stations:
+
+    - name: station_1
+
+      # One window for the whole swarm, not a stopwatch per robot. It starts
+      # when the LAST robot reaches its point and runs while all three hold
+      # them, so the first to arrive waits for the others and the inspection
+      # itself is simultaneous. The station therefore costs the travel of the
+      # slowest robot plus this, and never the sum of three inspections.
+
+      inspect_seconds: 20
+      inspect_starts_when: last_robot_in_place
+
+      # Where the swarm stands, in formation, when it arrives and before anyone
+      # leaves. From here each robot is sent to its own point, one at a time and
+      # in this order: the leader first, then the follower behind it, then the
+      # one at the tail. The order matters and is not a convention: the
+      # simulation plans the routes one by one for the same reason, and the
+      # first corridor attempt of 2026-10-29 froze two robots that set off
+      # across each other at once (section 6.4 of the protocol).
+      #
+      # Checked with the leader standing on it on 2026-10-30. The free space is
+      # 7.35 m along x, 4.55 m along y, 32.4 m2, the selector asks for n-gone,
+      # and every follower slot of every formation clears 0.55 m against the
+      # 0.45 m a robot needs. That matters here more than anywhere: the swarm
+      # arrives in formation, so the slots have to exist before it stops.
+
+      dispatch:
+        x: 3.5836
+        y: -0.0226
+        yaw: -3.0296            # -173.6 degrees
+        recorded_with: leia
+        sigma_x: 0.150
+        sigma_y: 0.109
+        scan_to_map_m: 0.074
+        clearance_m: 2.04
+        selector_asks_for: n-gone
+        # Was 0.27 m, which did not reproduce: it measured a
+        # different formation or a different pair of signs.
+        worst_follower_slot_m: 0.74
+        worst_follower_slot_m_any_approach: 0.74
+        best_follower_slot_m: 1.10
+
+        # Moved here on 2026-10-30, from (5.9965, 1.5186), to shorten the runs.
+        # From the old point the tail robot had 5.11 m to cross, which set when
+        # the inspection could start and was most of the station's cost; from
+        # here the three runs are 2.55 m, 3.31 m and 1.69 m, and the worst
+        # clearance on any of them is 0.54 m.
+        #
+        # What this point cannot do: Line_y. Its tail slot falls at
+        # (3.58, -2.35), 0.27 m from the south wall. That is the room and not
+        # the point: Line_y needs 2.32 m south of the leader plus clearance and
+        # the room is 4.6 m across, so no position near its centre admits it.
+        # The band that does is in the north, around x 4.3 to 6.1 at y 0.8 to
+        # 1.5. The selector asks for n-gone here, whose slots clear 1.10 m, and
+        # Line_x's clear 1.11 m, so the formations this station actually uses
+        # fit. A swarm that arrived already in Line_y would not.
+        runs_m: [2.55, 3.31, 1.69]
+        worst_run_clearance_m: 0.54
+
+      # Sent in this order, and how far each one travels from the dispatch
+      # point. The tail has the longest run by far, 5.11 m against 1.85 m for
+      # the middle robot, so it is the one still crossing the room when the
+      # other two are already standing on their points.
+      #
+      # Because the clock starts when the last of them arrives, that longest
+      # run sets when the inspection can begin, and the other two spend it
+      # waiting. If a station ever has to be quicker, the way to do it is to
+      # give the tail the nearest point rather than to shorten the window.
+
+      order:
+        - leader
+        - follower_1
+        - follower_2
+
+      points:
+
+        # 3.11 m from the dispatch point
+        - name: south_east
+          x: 5.6109
+          y: -1.5690
+          yaw: -1.6988          # -97.3 degrees
+          recorded_with: leia
+          sigma_x: 0.108
+          sigma_y: 0.112
+          scan_to_map_m: 0.032
+          clearance_m: 0.71
+
+        # 1.85 m from the dispatch point
+        - name: north_centre
+          x: 4.1505
+          y: 1.6417
+          yaw: 1.5900           # +91.1 degrees
+          recorded_with: labrovis
+          sigma_x: 0.056
+          sigma_y: 0.041
+          scan_to_map_m: 0.058
+          clearance_m: 0.54
+
+        # 5.11 m from the dispatch point
+        - name: south_west
+          x: 1.9305
+          y: -1.5708
+          yaw: -1.7747          # -101.7 degrees
+          recorded_with: cic
+          sigma_x: 0.075
+          sigma_y: 0.068
+          scan_to_map_m: 0.063
+          clearance_m: 0.56
+
+      # Where the leader goes when the inspection is over, 0.48 m from the
+      # dispatch pose and facing the other way. They are kept as two poses
+      # because they are two moments of the mission and either could move
+      # without the other, not because the swarm travels between them.
+
+      regroup:
+        x: 5.8720
+        y: 1.0525
+        yaw: 1.0321             # +59.1 degrees
+        recorded_with: leia
+        sigma_x: 0.087
+        sigma_y: 0.062
+        scan_to_map_m: 0.042
+        clearance_m: 0.65
+
+        # Checked on 2026-10-30, with the leader standing on it. The free space
+        # there is 7.30 m along x, 4.50 m along y, 31.8 m2, and the selector
+        # asks for n-gone with probability 1.00, so that is the formation the
+        # swarm will adopt on arriving.
+        #
+        # Every follower slot of every formation clears the 0.45 m a robot
+        # needs, which is its 0.28 m body, the 0.07 m of localisation error
+        # measured here and the 0.10 m tolerance with which a slot counts as
+        # reached:
+        #
+        #   n-gone   CIC 1.00 m from the map and 0.72 m from the nearest
+        #            unmapped object, LABROVIS 1.80 m and 1.93 m
+        #   Line_x   CIC 1.00 m and 0.72 m, LABROVIS 1.20 m and 1.83 m
+        #   Line_y   CIC 0.71 m and 1.81 m, LABROVIS 0.78 m and 2.52 m
+        #
+        # The tightest of them, 0.71 m, is CIC's slot in Line_y. The 0.72 m
+        # figures are against objects the map does not contain, listed in
+        # section 6.5 of the protocol: if those are moved or the map is
+        # recorded again, these numbers change and this point has to be
+        # checked once more.
+        selector_asks_for: n-gone
+        # Was 0.71 m, which did not reproduce: it measured a
+        # different formation or a different pair of signs.
+        worst_follower_slot_m: 1.00
+        worst_follower_slot_m_any_approach: 0.00
+        best_follower_slot_m: 1.00
+
+automation_laboratory:
+
+  map: mapa_pioneer_2026_10_04_edit.yaml
+  frame: map
+  recorded: 2026-10-31
+
+  stations:
+
+    - name: station_1
+
+      inspect_seconds: 20
+      inspect_starts_when: last_robot_in_place
+
+      order:
+        - leader
+        - follower_1
+        - follower_2
+
+      dispatch:
+        x: 12.4484
+        y: -2.1207
+        yaw: -1.9108            # -109.5 degrees
+        recorded_with: leia
+        sigma_x: 0.085
+        sigma_y: 0.089
+        scan_to_map_m: 0.023    # the best reading taken anywhere so far
+        clearance_m: 0.56
+        selector_asks_for: n-gone
+
+        # Chosen by the operator and recorded as asked. What the map and the
+        # lasers say about it, so that whoever reads this later has the same
+        # information:
+        #
+        # The free space here is 3.95 m along x by 6.55 m along y, which is a
+        # passage rather than a room, and the chain of three robots is 2.324 m
+        # long. The follower slots clear 0.47 m in Line_y and 0.20 m in n-gone
+        # and Line_x, against the 0.45 m a robot needs.
+        #
+        # The tail slot of n-gone and Line_x falls at (10.12, -2.12). That is
+        # not a stale map: on 2026-10-31, 37 laser beams from the three robots
+        # terminated there and 18 passed through, so there is something solid
+        # in it. Only Line_y places all three robots in free space from here.
+        #
+        # Across the whole east of the map, no position admits all three
+        # formations; the nearest that does is (12.50, 7.05), 9.17 m north.
+        formations_that_fit: [Line_y]
+        # Was 0.20 m, which did not reproduce: it measured a
+        # different formation or a different pair of signs.
+        worst_follower_slot_m: 0.00
+        worst_follower_slot_m_any_approach: 0.00
+        best_follower_slot_m: 0.20
+
+      # Recorded 2026-10-31, one point per robot, each a pose the robot was
+      # driven to by hand, except the third, which was chosen on the map on
+      # 2026-11-12 and has still to be driven to and read.
+      #
+      # WHICH ROBOT TAKES WHICH POINT IS NOT FREE IN THIS ROOM, and it is set
+      # by recorded_with rather than by the order of this list, because
+      # plan_of_the_station keys the points by it. The rule, learnt on
+      # 2026-11-12 by breaking it:
+      #
+      #     THE ROBOT THAT GOES DEEPEST INTO THE ROOM GOES FIRST, AND THE ONE
+      #     THAT STOPS NEAREST THE DOOR GOES LAST.
+      #
+      # The swarm is not standing on the dispatch pose when the dispatch
+      # begins. It is lying in a chain along the corridor NORTH of it, so the
+      # tail follower starts furthest from the southern points: in tour 19 the
+      # leader was 0.46 m from the dispatch pose, follower_1 1.71 m and
+      # follower_2 2.80 m, all of them north. Each robot is then sent on a
+      # straight line with avoidance and no planner, one at a time, and every
+      # robot already placed is a parked obstacle for the ones behind it. Send
+      # the tail to the far point and it has to thread the whole room past a
+      # teammate that is already standing in the middle of it.
+      #
+      # By that rule the arrangement is leia on south_east, labrovis on
+      # south_west and the tail on the point nearest the door, which is what
+      # tours 22 to 26 flew, five times out of five, on these distances:
+      #
+      #     cic comes in past the parked labrovis      1.85 m
+      #     the leader drives out past the parked cic  1.41 m
+      #     labrovis goes to its slot past cic         0.85 m
+      #     cic goes to its slot past labrovis         1.10 m
+      #
+      # against an avoidance law that bends at 1.05 m between centres and
+      # stops hard at 0.90 m. 0.85 m is therefore the level this station is
+      # known to survive.
+      #
+      # THAT IS NOT THE ARRANGEMENT IN FORCE. On 2026-11-12 the operator asked
+      # for the three robots to be rotated, and chose it knowing the numbers:
+      #
+      #     leia      south_west    the leader, deepest into the room
+      #     labrovis  north_west    follower_1, nearest the door
+      #     cic       south_east    follower_2, the tail
+      #
+      #     labrovis comes in past the parked leader   1.85 m
+      #     cic comes in past the parked leader        1.37 m
+      #     the leader drives out past labrovis        0.71 m   <-- worst
+      #     labrovis goes to its slot past the leader  1.16 m
+      #     cic goes to its slot past labrovis         1.16 m
+      #
+      # THE WHOLE DISPATCH IS CLEAR OF THE BAND. That is what this arrangement
+      # is for: the three runs in all keep more than 1.05 m from anything
+      # parked, and on 2026-11-12 it was the dispatch that killed three runs in
+      # a row. The cost is the leader's way out, which now passes labrovis
+      # standing on north_west at 0.71 m, inside the band and under the 0.90 m
+      # hard limit.
+      #
+      # So this arrangement is expected to reach the inspection and the tape
+      # and, if it fails, to fail on the leader's run to the regroup pose,
+      # which at least yields a full station's samples. Two earlier orderings
+      # failed before any robot was on its point.
+      #
+      # Tried and rejected the same day, both killed on the way in by the
+      # go_to spin: leia on north_west with labrovis to south_east and cic to
+      # south_west, where cic passed the leader at 0.64 m; and the same with
+      # the followers swapped, where labrovis passed it at 0.76 m.
+      #
+      # The cost is paid on the way IN, not on the way out. The leader stands
+      # nearest the door and it is always sent first, so both followers have to
+      # descend the corridor past it; cic, the tail, starts furthest north and
+      # passes it at 0.64 m. For scale, cic failed at 0.44 m on this same run
+      # earlier the same day and flew at 1.85 m. What this arrangement buys is
+      # the leader's way out, 1.85 m instead of 1.41 m, and a short 1.67 m run
+      # in for the leader instead of 2.65 m.
+      #
+      # Sending the leader LAST does not help and was measured: it then waits
+      # on the dispatch pose, which is the throat itself, and the followers
+      # pass it at 0.15 m. The leader goes first or not at all.
+      #
+      # IT DID NOT HOLD, AND IT IS STILL IN FORCE. On 2026-11-12, tour 20,
+      # cic ran from (11.652, 0.332) towards south_west, came to 1.03 m of the
+      # leader parked on north_west and stalled at (10.637, -1.431) for 57 s at
+      # "going around (0 % speed)" with 2.94 m still to go. It is the same spot
+      # and the same stall as the earlier attempt that day. The arrangement was
+      # put back to leia on south_east, and then restored to this rotation at
+      # the operator's instruction, who has the numbers.
+      #
+      # So this station is expected to need either the go_to fix or a leader's
+      # point that stands clear of cic's descent. Until one of the two is done,
+      # the way back is leia on south_east, labrovis on south_west and cic on
+      # north_west, which flew five times out of five.
+      #
+      # 2026-11-12, TOUR 19, TWICE, is where all of this was learnt:
+      #
+      #   First attempt, with the point at (12.8000, -2.5000). It died in the
+      #   return phase. LEIA left south_east for the regroup pose with CIC
+      #   parked 0.553 m off its line, was pushed east to (12.972, -3.203),
+      #   came to 0.774 m of CIC with the wall behind it, backed out 0.25 m and
+      #   stopped with "it cannot reach this point in a straight line and has
+      #   no route". That point sat 0.52 m from the dispatch pose, which is the
+      #   throat of the room, so it fouled every lane in and out.
+      #
+      #   Second attempt, with the point moved here and the two followers
+      #   SWAPPED so that labrovis took this point and cic took south_west.
+      #   That swap was the mistake. It was made to widen the leader's way out,
+      #   from a screen that assumed all three robots start on the dispatch
+      #   pose. CIC, the tail, then had to run from (12.023, 0.647) down to
+      #   south_west past LABROVIS parked here, 0.44 m off its line. It reached
+      #   0.958 m of LABROVIS, fell into the go_to spin below and turned on the
+      #   spot for 65 s at "going around (0 % speed)" without closing a metre.
+      #
+      # The go_to spin is the real hazard behind both, and it is still unfixed:
+      # go_to replaces the true bearing with the avoidance law's on every cycle
+      # whether or not there is anything to avoid, so once avoidance engages the
+      # run may never converge. It is why the margins above matter more than
+      # they would with a planner: every engagement is a gamble. First seen in
+      # tour_20, when CIC turned 2027 degrees in 90 s with the way clear. See
+      # inspection_mission.py, go_to.
+
+      points:
+
+        # 2.22 m from the dispatch point. It was the leader's point up to
+        # 2026-11-12, and of the three it is still the one whose run back to
+        # the regroup pose passes the other two widest. LABROVIS has it now, by
+        # the rotation recorded above.
+        - name: south_east
+          x: 12.5205
+          y: -4.3390
+          yaw: -1.6620          # -95.2 degrees
+          recorded_with: cic
+          sigma_x: 0.042
+          sigma_y: 0.074
+          scan_to_map_m: 0.082
+          clearance_m: 0.60
+          run_from_dispatch_m: 2.22
+          worst_run_clearance_m: 0.56
+
+        # 2.56 m from the dispatch point, the longest of the three, and the
+        # deepest into the room. CIC has it since 2026-11-12. Being the tail,
+        # cic also starts furthest north, so this is the longest run in the
+        # station, 5.05 m, and the one that passes the parked leader at 0.64 m.
+        # It is the run to watch.
+        - name: south_west
+          x: 11.1440
+          y: -4.3233
+          yaw: 3.0761           # +176.2 degrees
+          recorded_with: leia
+          sigma_x: 0.040
+          sigma_y: 0.058
+          scan_to_map_m: 0.035
+          clearance_m: 0.53
+          run_from_dispatch_m: 2.56
+          worst_run_clearance_m: 0.53
+
+        # PUT BACK on 2026-11-12 to the pose tours 22 to 26 flew, after two
+        # attempts to move it failed the same day. Both are kept here because
+        # they say what this room will not take:
+        #
+        #   (12.8000, -2.5000), the operator's ask turned 180 degrees. Tour 19
+        #   died in the return phase: LEIA left south_east for the regroup pose
+        #   with CIC parked 0.553 m off its line, was pushed east to (12.972,
+        #   -3.203), came to 0.774 m of CIC with the wall behind it, backed out
+        #   0.25 m and stopped with "it cannot reach this point in a straight
+        #   line and has no route". The point sat 0.52 m from the dispatch
+        #   pose, which is the throat of the room, so it fouled every lane.
+        #
+        #   (11.0500, -2.3000), with the two followers swapped to widen the
+        #   leader's way out. The swap was the mistake: it came from a screen
+        #   that assumed all three robots start on the dispatch pose, and they
+        #   do not. CIC, the tail, had to run from (12.023, 0.647) down to
+        #   south_west past LABROVIS parked at the new point, 0.44 m off its
+        #   line. It reached 0.958 m of LABROVIS, fell into the go_to spin and
+        #   turned on the spot for 65 s at "going around (0 % speed)".
+        #
+        # What the room holds at each candidate, and in the half metre around:
+        #
+        #     (10.8117, -2.5000)  this one, flew 5/5   0.40 m, nearby 0.00 m
+        #     (11.0500, -2.3000)  the second attempt   0.63 m, nearby 0.20 m
+        #     (13.2000, -3.0000)  the best eastern     0.42 m, nearby 0.07 m
+        #
+        # (11.05, -2.30) is the most open of the three and may be worth
+        # revisiting, but it costs 0.16 m on labrovis's run to the near slot,
+        # 0.69 m against the 0.85 m here. The eastern positions give the view
+        # that was wanted and stand in a pocket that closes under 0.10 m within
+        # half a metre, which is the ground LEIA was wedged against.
+        #
+        # The go_to spin is the hazard behind both failures and is still
+        # unfixed: go_to replaces the true bearing with the avoidance law's on
+        # every cycle whether or not there is anything to avoid, so once
+        # avoidance engages the run may never converge. It is why the margins
+        # matter more here than they would with a planner. First seen in
+        # tour_20, when CIC turned 2027 degrees in 90 s with the way clear. See
+        # inspection_mission.py, go_to.
+        - name: north_west
+          x: 10.8117
+          y: -2.5000
+          yaw: 3.0324           # +173.7 degrees, unchanged: same wall
+          recorded_with: labrovis
+          chosen_from_map: true
+          sigma_x: 0.039        # the 2026-10-31 survey, 0.98 m north of here
+          sigma_y: 0.078        # likewise
+          scan_to_map_m: 0.038  # likewise
+          clearance_m: 0.40
+          run_from_dispatch_m: 1.68
+          worst_run_clearance_m: 0.40
+
+      # Where the leader goes once the inspection is over, and around which the
+      # swarm forms again. Recorded 2026-10-31.
+      #
+      # The formation here is not a choice: the free space is 1.40 m across by
+      # 6.70 m along, a passage, and the chain is 2.324 m long, so it can only
+      # lie lengthwise. The selector says the same on its own, asking for
+      # Line_y with probability 1.00, and the slots bear it out: 1.41 m and
+      # 1.00 m of room against 0.22 m and 0.05 m for the other two formations.
+      #
+      # With the leader facing +87.6 degrees the signs come out (+1, +1), so
+      # the chain falls behind it, which is what a regroup means.
+
+      regroup:
+        x: 11.9466
+        y: -0.5589
+        yaw: 1.5283             # +87.6 degrees
+        recorded_with: leia
+        sigma_x: 0.057
+        sigma_y: 0.152
+        scan_to_map_m: 0.076
+        clearance_m: 0.55
+        selector_asks_for: Line_y
+        formations_that_fit: [Line_y]
+        worst_follower_slot_m: 1.00
+        worst_follower_slot_m_any_approach: 0.00
+        best_follower_slot_m: 1.00
+
+
+laboratorio_3:
+
+  map: mapa_pioneer_2026_10_04_edit.yaml
+  frame: map
+  recorded: 2026-10-31
+
+  stations:
+
+    - name: station_1
+
+      inspect_seconds: 20
+      inspect_starts_when: last_robot_in_place
+
+      ### The corridor this station sits at the end of is two straight parallel
+      ### walls, 1.60 m apart, running without a feature from y = -8.5 to
+      ### y = -11.0: two and a half metres over which every scan looks the same.
+      ### AMCL can fix x from the walls and the heading from their direction,
+      ### but nothing in the laser says where along the corridor the robot is,
+      ### so the spread along y grows with the odometry until the openings at
+      ### y = -11.5 come into view and collapse it again.
+      ###
+      ### On 2026-11-05 that transient aborted the run: the gate reads the WORSE
+      ### of the two axes, it reached 0.38 m against a limit of 0.35, and the
+      ### mission stopped 1.40 m into a 5.89 m approach. The uncertain axis is
+      ### the one along the corridor, which is where being wrong costs arrival
+      ### accuracy and not a collision; the axis across it, the one that decides
+      ### whether a wall is hit, stays near 0.05 m throughout.
+      ###
+      ### 0.70 m is enough to cross the blind stretch: the spread grew about
+      ### 0.065 m per metre travelled, so the far end of it should land near
+      ### 0.52 m. It stays under the corridor's 0.80 m half width, so even at
+      ### the limit the robot is less unsure than its distance to a wall.
+      ###
+      ### This is a local limit, not a better one. While it applies, a genuine
+      ### failure of the ACROSS-corridor estimate would also go unnoticed here.
+      ### The real fix is to gate on the component across the direction of
+      ### travel instead of the worse axis, and that is still to be done.
+      max_sigma_m: 0.70
+
+      order:
+        - leader
+        - follower_1
+        - follower_2
+
+      dispatch:
+        x: 8.1352
+        y: -8.1721
+        yaw: -1.5677            # -89.8 degrees
+        recorded_with: leia
+        sigma_x: 0.038
+        sigma_y: 0.041
+        scan_to_map_m: 0.091
+        clearance_m: 0.65
+        selector_asks_for: Line_y
+        formations_that_fit: [Line_y]
+        # Was 0.55 m, which did not reproduce: it measured a
+        # different formation or a different pair of signs.
+        worst_follower_slot_m: 0.65
+        worst_follower_slot_m_any_approach: 0.55
+        best_follower_slot_m: 0.65
+
+        # The free space is 1.60 m across by 23.30 m along: a corridor, and the
+        # longest run of open floor in this building. The chain is 2.324 m, so
+        # it only lies lengthwise, and the selector says so on its own, asking
+        # for Line_y with probability 1.00. The n-gone and Line_x slots fall at
+        # (5.81, -8.17) and (6.97, -8.17), both inside the wall.
+
+      # Recorded 2026-10-31, one point per robot, each a pose the robot was
+      # driven to by hand and was standing on when it was taken. Re-measured
+      # after the operator moved all three towards the middle of the corridor.
+      #
+      # The corridor is not straight-sided here. Its open lane runs along
+      # x = 8.2 to 8.6, where there is 0.60 to 0.80 m of clearance, while at
+      # x = 7.6 to 7.8 the clearance falls to 0.00 to 0.25 m: there is
+      # something solid along the west side. The first attempt put two of the
+      # points in that pinch. Moving them east bought the room back, and all
+      # three straight-line runs from the dispatch point now clear a body:
+      # 0.50 m, 0.45 m and 0.30 m at their worst, against the 0.28 m
+      # half-width of the robot.
+      #
+      # What is left is not a wall but the robots themselves, and which pair it
+      # is changed on 2026-11-12 when south_east became middle_east 2.03 m
+      # further north. The history is worth keeping, because the same shape of
+      # problem will come back the next time a point moves:
+      #
+      #   UNTIL 2026-11-12 the tight pair was LEIA and LABROVIS. south_east
+      #   and south_centre stood 0.709 m apart, 0.103 m body to body at the
+      #   headings recorded here, and a first fix moved south_centre 0.15 m
+      #   west on 2026-11-03 to buy air against the contact gate. Two robots
+      #   need 0.850 m between centres before either can turn on the spot
+      #   without touching, twice the 0.425 m circumscribed radius, so that
+      #   pair could not rotate once both were in place.
+      #
+      #   SINCE 2026-11-12 the tight pair is LEIA and CIC: middle_east and
+      #   middle_west stand 0.977 m apart, 0.278 m body to body. That clears
+      #   the contact gate's 0.14 m with twice the margin, and the centres
+      #   clear the 0.850 m a turn needs, so both of them can rotate where
+      #   they stand. The 2026-11-03 move of south_centre is no longer doing
+      #   anything, and it is left where it is because moving it back would
+      #   cost a survey for no gain.
+      #
+      # The order of the legs is what makes the turns safe, and it has not
+      # changed: go_to arrives first and turns to the heading afterwards, so
+      # the question is who is standing nearby when a robot turns. The leader
+      # goes first, while the others are still at the dispatch point, and
+      # return_phase drives the leader away while the followers hold, so by
+      # the time a follower turns to leave, the robot that was beside it has
+      # gone.
+
+      points:
+
+        # MOVED TWICE on 2026-11-12, at the operator's request, and RENAMED.
+        # It was south_east at (8.7429, -14.0318). It went 2.03 m north to
+        # (8.7429, -12.0000), and then 1.00 m back south to its present
+        # (8.7429, -13.0000). Same x and same heading throughout; the record
+        # of the first move is kept below because its measurements are what
+        # the second one was judged against.
+        #
+        # The name had to change with it. At y = -12.00 the point sits NORTH of
+        # south_centre, which is at -13.95, and level with middle_west at
+        # -11.66, so calling it south would have been read as a position. It is
+        # middle_east because that is where it is and because it pairs with the
+        # middle_west opposite it.
+        #
+        # What the move does to the station, measured as body-to-body air along
+        # the straight lines the legs take. The contact gate needs 0.14 m:
+        #
+        #                                            was     now
+        #     LEIA leaving towards the regroup,
+        #       passing a parked CIC                0.013   0.168
+        #     LABROVIS driving out of the dispatch,
+        #       passing a parked LEIA               0.245   0.158
+        #     standing, LEIA to LABROVIS            0.253   1.371
+        #     standing, LEIA to CIC                 1.813   0.278
+        #
+        # The leg that mattered is the first. It was the blocked one, and the
+        # station only worked because the avoidance bent around it; it now
+        # clears the gate on the straight line alone.
+        #
+        # The first move left a tight standing pair rather than removing one:
+        # it had been LEIA and LABROVIS at 0.253 m, which is what the
+        # 2026-11-03 move of south_centre was for, and at y = -12.00 it became
+        # LEIA and CIC at 0.278 m of body air, 0.977 m between centres against
+        # the 0.850 m two robots need to turn on the spot.
+        #
+        # THE SECOND MOVE, to y = -13.00, is what fixed that. Standing, with
+        # the three robots on their points:
+        #
+        #                                  y = -12.00      y = -13.00
+        #     LEIA to CIC on middle_west   0.977 m c-c     1.625 m c-c
+        #                                  0.127 m air     0.775 m air
+        #     LEIA to LABROVIS on
+        #       south_centre               2.128 m c-c     1.277 m c-c
+        #                                  1.278 m air     0.427 m air
+        #
+        # The tightest standing pair in this file goes from 0.127 m of air to
+        # 0.427 m, and nothing else in the room comes near the gate.
+        #
+        # Unchanged by the second move: 0.45 m of clearance at the point,
+        # 0.45 m at the narrowest of the run in, and the wall it faces at
+        # 0.42 m. What it costs is distance and one margin: the approach grows
+        # 3.88 -> 4.87 m, the leader's run out to the regroup 2.43 -> 3.41 m,
+        # and on that run out the leader passes a parked CIC at 0.72 m between
+        # centres instead of 0.83 m. The room's binding margin is elsewhere and
+        # did not move: labrovis reaching its slot past cic, 0.34 m, which is
+        # what tours 22 to 26 flew five times out of five.
+        #
+        # NOT A SURVEYED POSITION: chosen on the map. The sigmas below are from
+        # the 2026-10-31 survey at (8.7429, -14.0318), now 1.03 m south of
+        # here, and do not describe this place. Drive LEIA here and re-record
+        # it before the next campaign.
+        - name: middle_east
+          x: 8.7429
+          y: -13.0000
+          yaw: 0.0024           # +0.1 degrees, unchanged
+          recorded_with: leia
+          chosen_from_map: true
+          sigma_x: 0.049        # the 2026-10-31 survey, 1.03 m south of here
+          sigma_y: 0.037        # likewise
+          scan_to_map_m: 0.042  # likewise
+          clearance_m: 0.45
+          run_from_dispatch_m: 4.87
+          worst_run_clearance_m: 0.45
+
+        # 5.78 m from the dispatch point. It was 0.709 m from south_east and
+        # 0.103 m body to body, too close for either robot to turn in place;
+        # since south_east became middle_east on 2026-11-12 it is 2.128 m and
+        # 1.371 m away, and this is now the roomiest pair of the station.
+        #
+        # CLEARANCE CORRECTED on 2026-11-12, from 0.45 to 0.30 m. 0.45 m is
+        # what this point had BEFORE it was moved 0.15 m west on 2026-11-03,
+        # and the figure was never updated with it; the note of that move also
+        # predicted the cost as 0.45 -> 0.40 m, and measured against the grid
+        # it is 0.45 -> 0.30 m. Nothing about the place changed, only what the
+        # file claimed about it. Against a 0.28 m half width 0.30 m leaves two
+        # centimetres a side, which makes this the tightest point in the file
+        # now that north_west is gone. All sixty arrivals of tours 22 to 26
+        # were made with it as it stands, so it is reachable.
+        #
+        # The 0.15 m it was moved west is no longer buying anything, because
+        # the pair it was moved away from is 2 m away. Putting it back at
+        # x = 8.0385 would return the clearance to 0.45 m at no cost to any
+        # other pair. That is a third change to the surveyed points and has
+        # not been asked for, so it is left here as a note rather than made.
+        - name: south_centre
+          x: 7.8885
+          y: -13.9490
+          yaw: -1.5634          # -89.6 degrees
+          recorded_with: labrovis
+          no_avoidance: true   # driven straight at: see plan_of_the_station
+          sigma_x: 0.048
+          sigma_y: 0.048
+          scan_to_map_m: 0.043
+          clearance_m: 0.30      # corrected 2026-11-12, was 0.45 before the
+                                 # 2026-11-03 move and never updated
+          run_from_dispatch_m: 5.78
+          worst_run_clearance_m: 0.30
+
+        # 3.50 m from the dispatch point. The run passes a place with 0.30 m
+        # of clearance at (7.86, -11.30), so a body fits it with 0.02 m over.
+        #
+        # no_avoidance ADDED 2026-11-14, for the second pass of a swarm that has
+        # lost its leader. CIC is promoted, takes over middle_east, and this
+        # point is then left without a robot and covered by LABROVIS once it has
+        # inspected south_centre. The straight line from south_centre to here
+        # passes 0.879 m from the body parked at middle_east, which is 0.029 m
+        # of air: the contact gate fires at 0.08 m. On the run of that date
+        # LABROVIS backed out at 0.07 m, the avoidance carried it east to
+        # (9.00, -13.91), and from there every straight line to this point
+        # passes 0.19 m from that body. It oscillated for 50 s and never
+        # arrived. There is room to the west and the operator, who drives this
+        # station in sight of the robots, asked for the law to be taken out of
+        # the way here, as it already is for south_centre: the same line is
+        # driven in the other direction on every nominal tour, measured at
+        # 0.816 to 0.865 m of separation in tours 22 to 26.
+        #
+        # It is per point and never global. It only matters when a robot has to
+        # cross this room while another stands in the middle of it, which a
+        # nominal tour never does, because there the leader leaves middle_east
+        # for the regroup point before any follower moves. A whole swarm sends
+        # CIC here from the dispatch point with 2.18 to 2.31 m of separation,
+        # measured, where the law was never engaged anyway.
+        - name: middle_west
+          x: 7.8273
+          y: -11.6579
+          yaw: 3.0565           # +175.1 degrees
+          recorded_with: cic
+          no_avoidance: true   # driven straight at: see plan_of_the_station
+          sigma_x: 0.045
+          sigma_y: 0.040
+          scan_to_map_m: 0.033
+          clearance_m: 0.49
+          run_from_dispatch_m: 3.50
+          worst_run_clearance_m: 0.30
+
+      # Centre to centre between the points, after the 2026-11-12 move:
+      # middle_east to south_centre 2.13 m, middle_east to middle_west 0.98 m,
+      # south_centre to middle_west 2.30 m. Before it they were 0.71 m,
+      # 2.54 m and 2.30 m.
+
+      # Where the leader goes once the inspection is over, and around which the
+      # swarm forms again. Recorded 2026-10-31.
+      #
+      # The point itself is the best of the three stations: 0.70 m of clearance,
+      # the selector asks for Line_y with probability 1.00 against 0.00 for the
+      # other two, and with the leader facing +92.1 degrees the signs come out
+      # (-1, +1), so the chain falls south, behind it. Its slots clear 0.75 m
+      # and 0.76 m, more room than the inspection points have.
+      #
+      # What is awkward here is the regroup as the mission orders it, and the
+      # reason is the corridor rather than this pose. The station is a dead end
+      # entered from the north, so the robots have to drive in without passing
+      # each other, and leaving reverses the order: the chain re-forms with the
+      # leader nearest the mouth. The 2026-11-12 move of south_east to
+      # middle_east changed who stands where, and it helped.
+      #
+      # BEFORE, standing LEIA -14.03, LABROVIS -13.95, CIC -11.66, deepest
+      # first, the leader was the one that had to get past everybody:
+      #
+      #   labrovis to its slot   3.18 m   body air -0.287 m at (8.18, -12.02)
+      #   leia to this point     4.44 m   body air +0.015 m at (8.44, -11.21)
+      #   cic to its slot        0.53 m   body air +0.336 m   this one is fine
+      #
+      # AFTER, standing CIC -11.66, LEIA -12.00, LABROVIS -13.95, the leader is
+      # in the middle and only has CIC in front of it:
+      #
+      #   leia to this point     2.43 m   body air +0.168 m at (8.56, -11.06)
+      #   labrovis to its slot   3.19 m   body air +0.000 m at (8.16, -11.74)
+      #   cic to its slot        0.53 m   body air +1.295 m   this one is fine
+      #
+      # The leader's leg went from +0.015 m, which is a straight line that does
+      # not fit, to +0.168 m, which clears the contact gate's 0.14 m on its
+      # own. LABROVIS's leg is the one that still does not fit in a straight
+      # line, and it is the same leg as before: it passes CIC.
+      #
+      # Those are straight lines, and that is what they measure. Once the legs
+      # were given the avoidance the pair was measured again on the geometry of
+      # the time, and the corridor turned out not to be the obstacle it looked
+      # like:
+      #
+      #   labrovis to its slot   3.51 m   body air +0.293 m at (8.52, -12.38)
+      #   leia to this point     4.54 m   body air +0.044 m at (8.74, -14.03)
+      #
+      # LABROVIS now passes CIC with 0.293 m to spare, twice the gate's margin.
+      # It bends out to x 8.52, and there is room for that: between y -13.4 and
+      # -8.0 the lane holds 0.75 to 0.85 m of clearance about x 8.35, which is
+      # 1.5 to 1.7 m of width against the 1.26 m two bodies abreast need. The
+      # earlier reading of 0.039 m on this leg was taken before the avoidance
+      # and the contact gate were made to measure the same body, and it is
+      # wrong.
+      #
+      # What still blocks the leader is not the corridor. Its worst air is at
+      # (8.74, -14.03), which is its own inspection point, against LABROVIS
+      # 0.71 m away: the 0.103 m pair recorded above. The leader cannot leave
+      # because of where the two points are, not because of what it has to
+      # drive through.
+      #
+      # So this station needs one of two things, and the 0.05 m is the cheaper:
+      # Done on 2026-11-03: south_centre moved 0.15 m west, from x 8.0385 to
+      # x 7.8885. The 0.05 m first proposed was measured against the bodies as
+      # plain rectangles side by side; taken at the headings actually recorded
+      # here -- one facing east, one facing south, so the long side of one lies
+      # along the short side of the other -- the air between them was 0.041 m,
+      # not 0.103 m, against a body_margin_m of 0.14 m. Two robots correctly
+      # parked on their own inspection points would have been held by the
+      # contact gate for touching. The move puts 0.201 m between the bodies,
+      # which clears the gate with enough left for the 0.05 to 0.08 m of
+      # scan-to-map error the campaign actually sees.
+
+      regroup:
+        x: 8.2747
+        y: -9.6197
+        yaw: 1.6080             # +92.1 degrees
+        recorded_with: leia
+        sigma_x: 0.047
+        sigma_y: 0.120
+        scan_to_map_m: 0.058
+        clearance_m: 0.70
+        selector_asks_for: Line_y
+        formations_that_fit: [Line_y]
+        worst_follower_slot_m: 0.75
+        worst_follower_slot_m_any_approach: 0.75
+        best_follower_slot_m: 0.80
+
+        # sigma_y is 0.120 m against 0.047 m across the corridor. That is the
+        # aliasing a 23.30 m lane of parallel walls produces, the same shape
+        # seen at the automation laboratory regroup, and it is the filter being
+        # cautious about where it is along the lane, not an error: the scan sits
+        # 0.058 m off the map here.

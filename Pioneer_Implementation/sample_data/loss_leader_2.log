@@ -1,0 +1,211 @@
+[INFO] [1794689156.366155411] [inspection_mission]: Teammate distances restated for the bigger body: bending from 1.05 m and hard at 0.90 m between centres, against a 1.162 m slot.
+[INFO] [1794689156.367340282] [inspection_mission]: Avoidance body: 0.280 m -> 0.425 m, the disc that contains the 0.64 by 0.56 m footprint at any heading, so the law and the contact gate measure the same robot.
+[INFO] [1794689156.368425619] [inspection_mission]: Avoidance: heading_with_avoidance, profile pioneer, teammates from 0.20 m of clearance and hard at 0.05 m, walls from 0.40 m.
+[INFO] [1794689156.379091815] [inspection_mission]: Control law: Swarm_Controller_Bioinspired, profile pioneer, spacing 1.162 m, safety 0.560 m, obstacle threshold 0.680 m.
+[INFO] [1794689156.395788151] [inspection_mission]: Formation Selector loaded from Formation_Selector_PSO_3robots.csv, best run cost 4.769e-02.
+[INFO] [1794689156.396793431] [inspection_mission]: Leader leia is teleoperated. Driven by this node, from the leader outwards: labrovis, cic. Spacing 1.162 m, 3 robots in the chain.
+[INFO] [1794689156.672570566] [inspection_mission]: Tour: 3 legs, 40.1 m per cycle, planned with pso.
+[INFO] [1794689156.674529258] [inspection_mission]:    1  automation_laboratory  -> laboratorio_3            13.4 m, fits Line_y 66%, Line_x 5%
+[INFO] [1794689156.676268790] [inspection_mission]:    2  laboratorio_3          -> vision_and_robotics      17.0 m, fits Line_y 60%, Line_x 10%, n-gone 10%
+[INFO] [1794689156.677936979] [inspection_mission]:    3  vision_and_robotics    -> automation_laboratory     9.8 m, fits Line_y 15%, Line_x 7%
+[INFO] [1794689156.679458378] [inspection_mission]: Starting at automation_laboratory. It will leave on leg 1, and the cycle repeats from there.
+[INFO] [1794689156.793591304] [inspection_mission]: Mission: station station_1 of automation_laboratory, 3 points, 20 s of inspection once the last robot is in place.
+[INFO] [1794689156.795268718] [inspection_mission]:    leia      -> south_west     (11.14, -4.32) facing 176 deg
+[INFO] [1794689156.796747680] [inspection_mission]:    labrovis  -> north_west     (10.81, -2.50) facing 174 deg
+[INFO] [1794689156.799029881] [inspection_mission]:    cic       -> south_east     (12.52, -4.34) facing -95 deg
+[INFO] [1794689156.801539032] [inspection_mission]: Followers are placed in the station's order every time: labrovis, cic. In a line the near slot is filled first, so the robot behind has to reach a slot on the far side of it: watch for one holding a body length short. -p regroup_order:=outermost_first reverses it.
+[INFO] [1794689182.274558284] [inspection_mission]: On the automation_laboratory dispatch point in None. Holding the close-up for 30 s before dispatching, so the formation can settle.
+[WARN] [1794689198.038577523] [inspection_mission]: labrovis has not moved for 8 s with its target 0.49 m away: 1.04 m to the robot ahead, inside the law's 1.05 m: holding rather than closing
+[WARN] [1794689199.453866323] [inspection_mission]: cic has not moved for 8 s with its target 0.49 m away: 0.92 m to the robot ahead, inside the law's 1.05 m: holding rather than closing
+[WARN] [1794689206.046499921] [inspection_mission]: labrovis has not moved for 16 s with its target 0.48 m away: 1.04 m to the robot ahead, inside the law's 1.05 m: holding rather than closing
+[WARN] [1794689207.462116844] [inspection_mission]: cic has not moved for 16 s with its target 0.56 m away: 0.91 m to the robot ahead, inside the law's 1.05 m: holding rather than closing
+[INFO] [1794689212.361024724] [inspection_mission]: Held 30 s and closed up in Line_y. Dispatching.
+[INFO] [1794689212.362197104] [inspection_mission]: Dispatching on the leader's arrival. Not in formation: labrovis, cic. They are sent to their own points one at a time, so the shape they are standing in now does not have to be right.
+
+  THE LEADER IS ON THE DISPATCH POINT, 0.47 m from it.
+  Stop driving it. The mission will send the robots to their
+  inspection points one at a time, the leader first.
+  From here the tour runs on its own: it will drive the
+  leader to every later station itself, and only stop to
+  ask for the tape.
+  Press enter to begin, or Ctrl+C to stay in formation: [INFO] [1794689244.832941811] [inspection_mission]: --- dispatch ---
+[INFO] [1794689244.836605933] [inspection_mission]: The loop stopped for 32.5 s, which is longer than the 1.5 s a pose stays good for, so every pose reads as missing. Nothing is concluded from it and the watch starts again.
+[INFO] [1794689270.327783942] [inspection_mission]: leia is on south_west
+[INFO] [1794689282.629365092] [inspection_mission]: labrovis is on north_west
+[INFO] [1794689302.328124417] [inspection_mission]: cic is on south_east
+[INFO] [1794689302.427166804] [inspection_mission]: --- inspect ---
+[INFO] [1794689302.528037552] [inspection_mission]: Everyone is in place (3 robots). Inspecting for 20 s.
+
+  TAPE, with the swarm on its inspection points.
+  Measure FROM THE CENTRE OF ONE LIDAR TO THE CENTRE OF THE OTHER.
+  Enter whole centimetres, or just enter to skip.
+
+  leia to labrovis, lidar to lidar. The swarm says 179.0 cm.
+  tape (cm):   noted: 193.0 cm, which is +14.0 cm against the swarm
+
+  labrovis to cic, lidar to lidar. The swarm says 260.8 cm.
+  tape (cm):   noted: 257.0 cm, which is -3.8 cm against the swarm
+[INFO] [1794689330.462819126] [inspection_mission]: The loop stopped for 27.9 s, which is longer than the 1.5 s a pose stays good for, so every pose reads as missing. Nothing is concluded from it and the watch starts again.
+[WARN] [1794689350.627516221] [inspection_mission]: leia is being dropped from the swarm now, at automation_laboratory, with its inspection of this station already done. It stays where it is.
+[INFO] [1794689350.628126569] [inspection_mission]: --- return ---
+[WARN] [1794689355.827190585] [inspection_mission]: leia is lost (no pose for 5.1 s). It is left at (11.07, -4.33) and the swarm will drive around it.
+[INFO] [1794689355.827652339] [inspection_mission]: Promotion by proximity to leia: labrovis 1.847 m, cic 1.510 m.
+[WARN] [1794689355.828103741] [inspection_mission]: cic is the leader now (nearest leia at 1.510 m). leia stays where it fell. From here cic inspects the points surveyed with leia, and its own are covered like any other point left without a robot.
+[INFO] [1794689355.835085509] [inspection_mission]: Formation Selector reloaded for 2 robots from Formation_Selector_PSO_2robots.csv, best run cost 5.600e-02.
+[INFO] [1794689355.836169120] [inspection_mission]: Crew rebuilt (leia lost, cic promoted): leader cic, followers labrovis. 2 robots in the chain, was 3.
+[INFO] [1794689379.125501812] [inspection_mission]: --- regroup ---
+[INFO] [1794689379.225313615] [inspection_mission]: Regrouping in Line_y behind the leader, which faces 109 deg, so the chain runs to +x and -y.
+[INFO] [1794689391.828225560] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794689391.925335197] [inspection_mission]: Regrouped in Line_y. Leaving automation_laboratory on leg 1.
+[INFO] [1794689391.925809795] [inspection_mission]: Leg 1: automation_laboratory to laboratorio_3, 13.4 m over 39 waypoints, tightest 0.43 m.
+[INFO] [1794689391.926216665] [inspection_mission]:    the chain follows the route's direction: Line_y where it runs north to south, Line_x where it runs east to west. The leg pinches to 0.43 m, which only an aligned chain clears.
+[INFO] [1794689391.926627225] [inspection_mission]: --- reform ---
+[INFO] [1794689392.025556459] [inspection_mission]: Formed in Line_y. Driving leg 1.
+[INFO] [1794689392.026006671] [inspection_mission]: --- route ---
+[INFO] [1794689398.924732501] [inspection_mission]: Selector asks for Line_y; the route runs east to west here, so the chain is held at Line_x.
+[INFO] [1794689399.325432112] [inspection_mission]: Formation Line_y -> Line_x.
+[INFO] [1794689401.524762257] [inspection_mission]: Selector asks for Line_y; its slots are inside a wall here, so the chain is held at Line_x.
+[INFO] [1794689417.525691577] [inspection_mission]: Selector asks for n-gone; its slots are inside a wall here, so the chain is held at Line_x.
+[INFO] [1794689422.624978847] [inspection_mission]: Selector asks for n-gone; its slots are inside a wall here, so the chain is held at Line_x.
+[INFO] [1794689428.925269749] [inspection_mission]: Selector asks for Line_x; the route runs north to south here, so the chain is held at Line_y.
+[INFO] [1794689429.325688963] [inspection_mission]: Formation Line_x -> Line_y.
+[INFO] [1794689433.925672193] [inspection_mission]: Selector asks for n-gone; the route runs north to south here, so the chain is held at Line_y.
+[INFO] [1794689445.525212214] [inspection_mission]: The chain mirrors: sign_y +1 -> -1 after 1.21 m, so the followers change sides.
+[WARN] [1794689519.470376142] [inspection_mission]: laboratorio_3 raises the localisation limit to 0.70 m, from 0.35, because one of its axes cannot be seen. While this applies the across-corridor estimate is not checked any tighter.
+[INFO] [1794689519.470917627] [inspection_mission]: Leg 1 done. laboratorio_3 is the station now: drive on to its dispatch point or let the mission offer to start.
+[INFO] [1794689519.471418614] [inspection_mission]:    cic       -> middle_east    (8.74, -13.00)
+[INFO] [1794689519.471812413] [inspection_mission]:    labrovis  -> south_centre   (7.89, -13.95)
+[INFO] [1794689519.472227770] [inspection_mission]: --- formation ---
+[INFO] [1794689519.528728717] [inspection_mission]: On the laboratorio_3 dispatch point in Line_y. Holding the close-up for 30 s before dispatching, so the formation can settle.
+[INFO] [1794689549.628255427] [inspection_mission]: Held 30 s and closed up in Line_y. Dispatching.
+[INFO] [1794689549.629028512] [inspection_mission]: On the laboratorio_3 dispatch point, 0.27 m from it. Dispatching.
+[INFO] [1794689549.629775922] [inspection_mission]: --- dispatch ---
+[INFO] [1794689576.925804255] [inspection_mission]: cic is on middle_east
+[INFO] [1794689612.525543541] [inspection_mission]: labrovis is on south_centre
+[INFO] [1794689612.625282768] [inspection_mission]: --- inspect ---
+[INFO] [1794689612.724640146] [inspection_mission]: Everyone is in place (2 robots). Inspecting for 20 s.
+
+  TAPE, with the swarm on its inspection points.
+  Measure FROM THE CENTRE OF ONE LIDAR TO THE CENTRE OF THE OTHER.
+  Enter whole centimetres, or just enter to skip.
+
+  cic to labrovis, lidar to lidar. The swarm says 142.6 cm.
+  tape (cm):   noted: 142.0 cm, which is -0.6 cm against the swarm
+[INFO] [1794689640.214956052] [inspection_mission]: The loop stopped for 27.5 s, which is longer than the 1.5 s a pose stays good for, so every pose reads as missing. Nothing is concluded from it and the watch starts again.
+[INFO] [1794689660.226890546] [inspection_mission]: middle_west has nobody left to inspect it. Sending labrovis there before the swarm regroups.
+[INFO] [1794689660.228075476] [inspection_mission]: --- dispatch ---
+[INFO] [1794689677.926326002] [inspection_mission]: labrovis is on middle_west
+[INFO] [1794689678.024884052] [inspection_mission]: --- inspect ---
+[INFO] [1794689678.125914742] [inspection_mission]: Everyone is in place (2 robots). Inspecting for 20 s.
+
+  TAPE, with the swarm on its inspection points.
+  Measure FROM THE CENTRE OF ONE LIDAR TO THE CENTRE OF THE OTHER.
+  Enter whole centimetres, or just enter to skip.
+
+  cic to labrovis, lidar to lidar. The swarm says 179.7 cm.
+  tape (cm):   noted: 175.0 cm, which is -4.7 cm against the swarm
+[INFO] [1794689706.479994141] [inspection_mission]: The loop stopped for 28.4 s, which is longer than the 1.5 s a pose stays good for, so every pose reads as missing. Nothing is concluded from it and the watch starts again.
+[INFO] [1794689726.525011665] [inspection_mission]: --- return ---
+[INFO] [1794689748.925480734] [inspection_mission]: --- regroup ---
+[INFO] [1794689749.024693227] [inspection_mission]: Regrouping in Line_y behind the leader, which faces 107 deg, so the chain runs to +x and -y.
+[INFO] [1794689756.626615727] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794689756.725180324] [inspection_mission]: Regrouped in Line_y. Leaving laboratorio_3 on leg 2.
+[INFO] [1794689756.725865120] [inspection_mission]: Leg 2: laboratorio_3 to vision_and_robotics, 17.0 m over 49 waypoints, tightest 0.40 m.
+[INFO] [1794689756.726404276] [inspection_mission]:    the chain follows the route's direction: Line_y where it runs north to south, Line_x where it runs east to west. The leg pinches to 0.40 m, which only an aligned chain clears.
+[INFO] [1794689756.727337151] [inspection_mission]: --- reform ---
+[INFO] [1794689756.824832935] [inspection_mission]: Formed in Line_y. Driving leg 2.
+[INFO] [1794689756.825354319] [inspection_mission]: --- route ---
+[INFO] [1794689756.924631186] [inspection_mission]: The chain mirrors: sign_y +1 -> -1 after 2.21 m, so the followers change sides.
+[INFO] [1794689769.725562787] [inspection_mission]: The chain mirrors: sign_y -1 -> +1 after 1.20 m, so the followers change sides.
+[INFO] [1794689861.924999718] [inspection_mission]: Selector asks for n-gone; the route runs north to south here, so the chain is held at Line_y.
+[INFO] [1794689864.725476597] [inspection_mission]: Selector asks for n-gone; its slots are inside a wall here, so the chain is held at Line_y.
+[INFO] [1794689869.824966027] [inspection_mission]: Selector asks for n-gone; its slots are inside a wall here, so the chain is held at Line_y.
+[INFO] [1794689874.825201296] [inspection_mission]: Selector asks for n-gone; its slots are inside a wall here, so the chain is held at Line_y.
+[INFO] [1794689879.024733689] [inspection_mission]: Selector asks for n-gone; the route runs east to west here, so the chain is held at Line_x.
+[INFO] [1794689879.424845330] [inspection_mission]: Formation Line_y -> Line_x.
+[INFO] [1794689886.125674227] [inspection_mission]: Selector asks for n-gone; the route runs east to west here, so the chain is held at Line_x.
+[INFO] [1794689889.325538446] [inspection_mission]: Formation Line_x -> Line_y.
+[INFO] [1794689889.425114922] [inspection_mission]: Selector asks for Line_x; its slots are inside a wall here, so the chain is held at Line_y.
+[INFO] [1794689894.425006924] [inspection_mission]: Selector asks for n-gone; its slots are inside a wall here, so the chain is held at Line_y.
+[INFO] [1794689899.425561433] [inspection_mission]: Selector asks for n-gone; its slots are inside a wall here, so the chain is held at Line_y.
+[INFO] [1794689900.526066234] [inspection_mission]: Selector asks for n-gone; the route runs east to west here, so the chain is held at Line_x.
+[INFO] [1794689901.425061866] [inspection_mission]: Formation Line_y -> Line_x.
+[INFO] [1794689905.625199555] [inspection_mission]: Selector asks for n-gone; the route runs east to west here, so the chain is held at Line_x.
+[INFO] [1794689909.825199494] [inspection_mission]: The chain mirrors: sign_y +1 -> -1 after 1.20 m, so the followers change sides.
+[INFO] [1794689910.625569095] [inspection_mission]: Selector asks for n-gone; the route runs east to west here, so the chain is held at Line_x.
+[INFO] [1794689915.724542182] [inspection_mission]: Selector asks for n-gone; the route runs east to west here, so the chain is held at Line_x.
+[INFO] [1794689920.724962537] [inspection_mission]: Selector asks for n-gone; the route runs east to west here, so the chain is held at Line_x.
+[INFO] [1794689922.374278902] [inspection_mission]: Leg 2 done. vision_and_robotics is the station now: drive on to its dispatch point or let the mission offer to start.
+[INFO] [1794689922.375289840] [inspection_mission]:    cic       -> south_east     (5.61, -1.57)
+[INFO] [1794689922.376121370] [inspection_mission]:    labrovis  -> north_centre   (4.15, 1.64)
+[INFO] [1794689922.376919886] [inspection_mission]: --- formation ---
+[INFO] [1794689922.432227248] [inspection_mission]: On the vision_and_robotics dispatch point in Line_x. Holding the close-up for 30 s before dispatching, so the formation can settle.
+[INFO] [1794689922.826216515] [inspection_mission]: Formation Line_x -> n-gone.
+[INFO] [1794689952.434052899] [inspection_mission]: Held 30 s and closed up in n-gone. Dispatching.
+[INFO] [1794689952.435927532] [inspection_mission]: On the vision_and_robotics dispatch point, 0.30 m from it. Dispatching.
+[INFO] [1794689952.437899925] [inspection_mission]: --- dispatch ---
+[INFO] [1794690004.026512191] [inspection_mission]: cic is on south_east
+[INFO] [1794690021.731060753] [inspection_mission]: labrovis is on north_centre
+[INFO] [1794690021.828605597] [inspection_mission]: --- inspect ---
+[INFO] [1794690021.928050213] [inspection_mission]: Everyone is in place (2 robots). Inspecting for 20 s.
+
+  TAPE, with the swarm on its inspection points.
+  Measure FROM THE CENTRE OF ONE LIDAR TO THE CENTRE OF THE OTHER.
+  Enter whole centimetres, or just enter to skip.
+
+  cic to labrovis, lidar to lidar. The swarm says 381.2 cm.
+  tape (cm):   noted: 378.0 cm, which is -3.2 cm against the swarm
+[INFO] [1794690069.356462029] [inspection_mission]: The loop stopped for 47.4 s, which is longer than the 1.5 s a pose stays good for, so every pose reads as missing. Nothing is concluded from it and the watch starts again.
+[INFO] [1794690089.426435095] [inspection_mission]: south_west has nobody left to inspect it. Sending labrovis there before the swarm regroups.
+[INFO] [1794690089.427569729] [inspection_mission]: --- dispatch ---
+[INFO] [1794690112.828473286] [inspection_mission]: labrovis is on south_west
+[INFO] [1794690112.926329223] [inspection_mission]: --- inspect ---
+[INFO] [1794690113.025526983] [inspection_mission]: Everyone is in place (2 robots). Inspecting for 20 s.
+
+  TAPE, with the swarm on its inspection points.
+  Measure FROM THE CENTRE OF ONE LIDAR TO THE CENTRE OF THE OTHER.
+  Enter whole centimetres, or just enter to skip.
+
+  cic to labrovis, lidar to lidar. The swarm says 374.7 cm.
+  tape (cm):   noted: 372.0 cm, which is -2.7 cm against the swarm
+[INFO] [1794690144.943332194] [inspection_mission]: The loop stopped for 31.9 s, which is longer than the 1.5 s a pose stays good for, so every pose reads as missing. Nothing is concluded from it and the watch starts again.
+[INFO] [1794690165.025028662] [inspection_mission]: --- return ---
+[INFO] [1794690184.025767987] [inspection_mission]: --- regroup ---
+[INFO] [1794690184.124525919] [inspection_mission]: The room asks for n-gone; forming Line_y instead, which is what the next leg needs.
+[INFO] [1794690184.125012437] [inspection_mission]: Regrouping in Line_y behind the leader, which faces 53 deg, so the chain runs to -x and -y.
+[INFO] [1794690208.127445447] [inspection_mission]: labrovis is in its Line_y slot
+[INFO] [1794690208.224835640] [inspection_mission]: Regrouped in Line_y. Leaving vision_and_robotics on leg 3.
+[INFO] [1794690208.225268838] [inspection_mission]: Leg 3: vision_and_robotics to automation_laboratory, 9.8 m over 28 waypoints, tightest 0.40 m.
+[INFO] [1794690208.225688504] [inspection_mission]:    the chain follows the route's direction: Line_y where it runs north to south, Line_x where it runs east to west. The leg pinches to 0.40 m, which only an aligned chain clears.
+[INFO] [1794690208.226378689] [inspection_mission]: --- reform ---
+[INFO] [1794690208.326050910] [inspection_mission]: Formed in Line_y. Driving leg 3.
+[INFO] [1794690208.326491796] [inspection_mission]: --- route ---
+[INFO] [1794690208.425483345] [inspection_mission]: Selector asks for n-gone; its slots are inside a wall here, so the chain is held at Line_y.
+[INFO] [1794690213.426438447] [inspection_mission]: Selector asks for n-gone; its slots are inside a wall here, so the chain is held at Line_y.
+[INFO] [1794690218.524774818] [inspection_mission]: Selector asks for n-gone; its slots are inside a wall here, so the chain is held at Line_y.
+[INFO] [1794690223.525442740] [inspection_mission]: Selector asks for Line_x; its slots are inside a wall here, so the chain is held at Line_y.
+[INFO] [1794690228.627498222] [inspection_mission]: Selector asks for Line_x; its slots are inside a wall here, so the chain is held at Line_y.
+[INFO] [1794690232.125407600] [inspection_mission]: Formation Line_y -> Line_x.
+[INFO] [1794690233.724871685] [inspection_mission]: Selector asks for n-gone; its slots are inside a wall here, so the chain is held at Line_x.
+[INFO] [1794690238.726787233] [inspection_mission]: Selector asks for n-gone; its slots are inside a wall here, so the chain is held at Line_x.
+[INFO] [1794690243.825096298] [inspection_mission]: Selector asks for n-gone; its slots are inside a wall here, so the chain is held at Line_x.
+[INFO] [1794690248.825835799] [inspection_mission]: Selector asks for n-gone; its slots are inside a wall here, so the chain is held at Line_x.
+[INFO] [1794690249.925757693] [inspection_mission]: Selector asks for n-gone; the route runs east to west here, so the chain is held at Line_x.
+[INFO] [1794690256.325984452] [inspection_mission]: Selector asks for n-gone; the route runs east to west here, so the chain is held at Line_x.
+[INFO] [1794690261.326650050] [inspection_mission]: Selector asks for n-gone; the route runs east to west here, so the chain is held at Line_x.
+[INFO] [1794690263.624809658] [inspection_mission]: Selector asks for n-gone; its slots are inside a wall here, so the chain is held at Line_x.
+[INFO] [1794690273.625456415] [inspection_mission]: The chain mirrors: sign_y +1 -> -1 after 1.21 m, so the followers change sides.
+[INFO] [1794690273.925176059] [inspection_mission]: Selector asks for Line_x; the route runs north to south here, so the chain is held at Line_y.
+[INFO] [1794690274.325490389] [inspection_mission]: Formation Line_x -> Line_y.
+[INFO] [1794690274.425221920] [inspection_mission]: Selector asks for Line_x; its slots are inside a wall here, so the chain is held at Line_y.
+[INFO] [1794690278.925660206] [inspection_mission]: Selector asks for n-gone; the route runs north to south here, so the chain is held at Line_y.
+[INFO] [1794690292.625852124] [inspection_mission]: Selector asks for n-gone; the route runs north to south here, so the chain is held at Line_y.
+[INFO] [1794690297.724722945] [inspection_mission]: Selector asks for n-gone; the route runs north to south here, so the chain is held at Line_y.
+[INFO] [1794690302.725217794] [inspection_mission]: Selector asks for n-gone; the route runs north to south here, so the chain is held at Line_y.
+[INFO] [1794690304.671819675] [inspection_mission]: Leg 3 done. automation_laboratory is the station now: drive on to its dispatch point or let the mission offer to start.
+[INFO] [1794690304.672422105] [inspection_mission]:    cic       -> south_west     (11.14, -4.32)
+[INFO] [1794690304.672881994] [inspection_mission]:    labrovis  -> north_west     (10.81, -2.50)
+[INFO] [1794690304.673347947] [inspection_mission]: --- formation ---
+[INFO] [1794690304.737461263] [inspection_mission]: Tour complete: 3 legs, 40.1 m, back on the automation_laboratory dispatch point 0.33 m from where it was measured. Stopping here, with the leader placed for the next run.
+[INFO] [1794690304.738333872] [inspection_mission]: --- done ---
+[INFO] [1794690305.054635250] [inspection_mission]: 12381 samples written to formation_data/loss_leader_2.csv

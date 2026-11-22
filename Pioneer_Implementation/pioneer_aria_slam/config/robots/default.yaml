@@ -1,0 +1,10 @@
+# Neutral calibration: a robot that has not been characterised yet.
+#
+# Everything is the value that changes nothing, so a launch that forgets to name
+# a robot behaves exactly as it did before these files existed.
+
+/**:
+  ros__parameters:
+    disable_gyro: false
+    odometry_scale: 1.0
+    rotation_scale: 1.0

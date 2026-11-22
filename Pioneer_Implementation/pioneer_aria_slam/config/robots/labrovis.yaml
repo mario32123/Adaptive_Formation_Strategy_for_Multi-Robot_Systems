@@ -1,0 +1,68 @@
+# Robot 2 — LABROVIS
+#
+# Gyro checked and healthy: 0.00 deg/s of drift over 45 s standing still, where
+# LEIA showed 13.53. It keeps its gyro, which measures rotation better than the
+# encoders of a skid-steer can.
+
+/**:
+  ros__parameters:
+
+    disable_gyro: false
+
+    # Same 193 mm wheels as LEIA, so the same correction is applied first and
+    # test C is used to confirm it rather than to discover it. Replace with its
+    # own measured value once that run is in: the effective rolling radius
+    # depends on wear and on the load each robot carries.
+    # Diameter measured on the tyre with a tape, which is the honest starting
+    # point: it is a figure about this robot, not one borrowed from another.
+    #
+    # The campaign follows the same three steps LEIA went through:
+    #   1. nothing set, the firmware's own 0.224 m   -> 8.50 m of 10, done
+    #   2. the tyre as measured, 0.193 m              -> 9.80 to 9.85 m, done
+    #   3. this, the effective diameter that run gives -> expect 10.00 m
+    #
+    # Step 2 did not reach 10 m and that is the point: the tyre flattens under
+    # the robot and rolls shorter than it measures. Measured here at 189.8 mm
+    # against LEIA's 189.3 mm, which is 0.3 % apart on robots carrying the same
+    # wheels, as it should be.
+    wheel_diameter_m: 0.1898
+
+    # Measured, and it barely needs correcting: 1.03472 clockwise and 0.95877
+    # counter-clockwise, so 0.99674 in common. The gyro reads rotation to within
+    # 0.33 %, where LEIA's encoders needed 10 %. That difference is the case for
+    # keeping a working gyro on a skid-steer.
+    #
+    rotation_scale: 0.99674
+
+    # WITHDRAWN on 2026-10-28, measured in the field. The two senses were
+    # measured apart because this robot's motors do not match: 1.03472 turning
+    # clockwise and 0.95877 counter-clockwise, 68 degrees of difference over
+    # five turns. The factors are real; applying them here was the mistake. The
+    # gyro is enabled, so the heading does not come from the wheels, and these
+    # correct a wheel-derived heading that this robot never reports. The bridge
+    # says so on every start and the warning was right.
+    #
+    # What the field says. scan_map_match.py measures the rotation that would
+    # make the laser fit the map best, which is the heading error of the moment.
+    # It read +3.5 deg, the robot was turned 83.2 deg clockwise, and it then
+    # read +6.25 deg: the bias grew by 2.75 deg where 1.03472 injects 2.89 deg
+    # over that same turn. The error is the correction, and it accumulates with
+    # every turn in the same sense.
+    #
+    # Odometry against AMCL over the same session, by sense: 1.029 clockwise and
+    # 0.980 counter-clockwise WITH the factors applied. Dividing them out leaves
+    # 0.995 and 1.022, so the gyro on its own is the better of the two, and the
+    # factors widen a spread of 2.7 % into one of 4.9 %.
+    #
+    # With both left out the bridge falls back to rotation_scale above, which is
+    # the common factor the gyro itself measured, 0.33 % off. Put these back only
+    # together with disable_gyro: true, which is LEIA's configuration, and only
+    # after measuring this robot's wheel-only rotation, which has never been done.
+    #
+    # Which direction applies was decided from the reported angular velocity, not
+    # from the heading increment. See rotation_gate_radps in the bridge: reading
+    # it off the increment turned measurement noise into 36 degrees of invented
+    # drift per twenty minutes standing still.
+    #
+    # rotation_scale_cw: 1.03472
+    # rotation_scale_ccw: 0.95877

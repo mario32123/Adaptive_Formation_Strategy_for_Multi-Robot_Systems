@@ -1,0 +1,31 @@
+### CIC, the third Pioneer. Calibrated 2026-10-21.
+###
+### wheel_diameter_m was inherited from the other two and then confirmed, which
+### is not the same as guessed. Ten metres by tape, three repetitions, with this
+### value already loaded: odometry read 10.002 m against 10.00 m measured, a
+### factor of 0.99982. The correction it implies is 0.18946 m, so the value
+### stands. For comparison, LEIA still carries 0.25 % of residual after its own
+### calibration, and LABROVIS needed 2 % off the 0.193 m it started with.
+###
+### rotation_scale is 1.0 by measurement, not by default. Five turns each way,
+### twice: clockwise 0.9888, counter-clockwise 1.0136, which averages 1.0012.
+### The rotation is accurate to a tenth of a percent and needs no correction.
+###
+### The +-1.2 % between directions is real and is deliberately NOT corrected.
+### It is 1.1 degrees on a 90 degree turn, well inside what AMCL's motion model
+### absorbs, and correcting it would put this robot in the configuration the
+### bridge warns about on every start: a rotation scale applied on top of a
+### working gyro, which is the heading coming from one place and the correction
+### assuming another. LABROVIS carries that combination, at +-3.8 %, and spent
+### 2026-10-21 losing its localisation repeatedly. Three times the asymmetry
+### may justify the risk; this does not.
+###
+### disable_gyro is false because the gyro is healthy: stationary_drift_check
+### gave 0.00 deg over 44 s, the same as LABROVIS and unlike LEIA, whose gyro
+### failed that test and had to be switched off.
+
+/**:
+  ros__parameters:
+    disable_gyro: false
+    wheel_diameter_m: 0.1895
+    rotation_scale: 1.0

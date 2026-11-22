@@ -1,0 +1,114 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="pioneer3at">
+  <xacro:arg name="use_cad_mesh" default="false"/>
+  <xacro:arg name="mesh_scale" default="1.0"/>
+  <xacro:arg
+    name="cad_mesh"
+    default="$(find pioneer_aria_slam)/meshes/pioneer3at_all.stl"/>
+
+  <material name="pioneer_red">
+    <color rgba="0.85 0.0 0.0 1.0"/>
+  </material>
+  <material name="pioneer_black">
+    <color rgba="0.04 0.04 0.04 1.0"/>
+  </material>
+  <material name="pioneer_yellow">
+    <color rgba="1.0 0.81 0.15 1.0"/>
+  </material>
+  <material name="pioneer_grey">
+    <color rgba="0.5 0.5 0.5 1.0"/>
+  </material>
+  <material name="rplidar_blue">
+    <color rgba="0.05 0.25 0.85 1.0"/>
+  </material>
+
+  <link name="base_link">
+    <xacro:if value="$(arg use_cad_mesh)">
+      <visual name="pioneer3at_cad">
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh
+            filename="$(arg cad_mesh)"
+            scale="$(arg mesh_scale) $(arg mesh_scale) $(arg mesh_scale)"/>
+        </geometry>
+      </visual>
+    </xacro:if>
+
+    <xacro:unless value="$(arg use_cad_mesh)">
+      <visual name="body">
+        <origin xyz="0 0 0.16" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.62 0.50 0.18"/>
+        </geometry>
+        <material name="pioneer_red"/>
+      </visual>
+      <visual name="top_plate">
+        <origin xyz="0.003 0 0.285" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.44 0.36 0.035"/>
+        </geometry>
+        <material name="pioneer_black"/>
+      </visual>
+      <visual name="front_sonar_block">
+        <origin xyz="0.215 0 0.25" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.06 0.36 0.055"/>
+        </geometry>
+        <material name="pioneer_yellow"/>
+      </visual>
+      <visual name="rear_sonar_block">
+        <origin xyz="-0.215 0 0.25" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.06 0.36 0.055"/>
+        </geometry>
+        <material name="pioneer_yellow"/>
+      </visual>
+    </xacro:unless>
+  </link>
+
+  <xacro:macro name="fallback_wheel" params="name x y">
+    <link name="${name}_wheel_visual">
+      <visual>
+        <origin xyz="0 0 0" rpy="1.57079632679 0 0"/>
+        <geometry>
+          <cylinder radius="0.105" length="0.08"/>
+        </geometry>
+        <material name="pioneer_black"/>
+      </visual>
+      <visual name="hub">
+        <origin xyz="0 0 0" rpy="1.57079632679 0 0"/>
+        <geometry>
+          <cylinder radius="0.055" length="0.085"/>
+        </geometry>
+        <material name="pioneer_yellow"/>
+      </visual>
+    </link>
+    <joint name="${name}_wheel_visual_joint" type="fixed">
+      <origin xyz="${x} ${y} 0.11" rpy="0 0 0"/>
+      <parent link="base_link"/>
+      <child link="${name}_wheel_visual"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:unless value="$(arg use_cad_mesh)">
+    <xacro:fallback_wheel name="front_left" x="0.135" y="0.196"/>
+    <xacro:fallback_wheel name="front_right" x="0.135" y="-0.196"/>
+    <xacro:fallback_wheel name="rear_left" x="-0.135" y="0.196"/>
+    <xacro:fallback_wheel name="rear_right" x="-0.135" y="-0.196"/>
+  </xacro:unless>
+
+  <link name="rplidar_visual">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.04" length="0.035"/>
+      </geometry>
+      <material name="rplidar_blue"/>
+    </visual>
+  </link>
+  <joint name="rplidar_visual_joint" type="fixed">
+    <origin xyz="0 0 0.25" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="rplidar_visual"/>
+  </joint>
+</robot>

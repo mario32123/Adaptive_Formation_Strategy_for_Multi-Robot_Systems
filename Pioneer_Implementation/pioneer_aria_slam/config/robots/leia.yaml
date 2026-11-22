@@ -1,0 +1,30 @@
+# Robot 1 — LEIA   (ARIA reports Name: Brasilia_3841, Subtype: p3at-sh)
+#
+# Measured 12-13 October 2026. Raw files in calibration_data/robot1_LEIA/,
+# reasoning in docs/calibration_results.md.
+
+/**:
+  ros__parameters:
+
+    # Its internal gyro is faulty. Standing still it reported the heading
+    # climbing at 13.53 deg/s, which a clean power cycle only brought down to
+    # 8.66. Disabled, the drift is exactly zero. The setting is not stored in
+    # the robot, so it has to be set on every launch: that is what this file is
+    # for. LABROVIS measured 0.00 deg/s and keeps its gyro, which is why this is
+    # per robot and not a global.
+    disable_gyro: true
+
+    # 193 mm wheels against the 224 mm the ARCOS firmware assumes, and 189.3 mm
+    # of effective rolling radius under load. Confirmed twice: 0.99748 by tape
+    # over 10 m, and a median of 0.9974 against the laser.
+    # Effective rolling diameter, in metres. The firmware assumes 0.224 m, so
+    # this replaces odometry_scale: 0.1893 / 0.224 = 0.84509. Stated as a wheel
+    # because that is what it is.
+    wheel_diameter_m: 0.1893
+
+    # Turning needs 6.2 % more correction than translation, because it also
+    # carries the effective track width. Measured in both senses, 0.88881
+    # clockwise and 0.91107 counter-clockwise; this is the common part. The
+    # ±1.11 % that separates the two senses is the two sides not matching and no
+    # single factor can remove it.
+    rotation_scale: 0.89994

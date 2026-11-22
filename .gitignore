@@ -34,3 +34,14 @@ Path_Planning_Bio-inspired/Anymal_Results/
 # CoppeliaSim leftovers
 *.ttt~
 *.ttm~
+
+# Pioneer implementation: colcon workspace and run outputs
+Pioneer_Implementation/build/
+Pioneer_Implementation/install/
+Pioneer_Implementation/log/
+Pioneer_Implementation/formation_data/
+Pioneer_Implementation/videos/
+Pioneer_Implementation/figures/
+Pioneer_Implementation/pioneer_files_CAD/
+Pioneer_Implementation/pioneer_aria_slam/meshes/*.stl
+*:Zone.Identifier
