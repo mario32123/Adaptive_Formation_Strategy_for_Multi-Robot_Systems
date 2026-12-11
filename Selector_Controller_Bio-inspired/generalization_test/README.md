@@ -1,9 +1,12 @@
 # Generalization test of the Formation Selector
 
-This folder shows the three additional test sets on which the deployed Formation Selector
-was evaluated, beyond the test scenarios of the article. None of these samples was used for
-training, and the network was not retrained. It is the network whose weights are stored in
-`../results_bio_inspired_selector_controller/Formation_Selector_PSO.csv`.
+This folder shows the layouts on which the deployed Formation Selector was evaluated beyond
+its training layouts. In the article, the test set joins the three test scenarios with the 50
+random and the 43 designed layouts of this folder. The grid of the descriptor plane was a
+further check, and it is not part of the test set of the article. None of these samples was
+used for training, and the network was not retrained. It is the network whose weights are
+stored in `../results_bio_inspired_selector_controller/Formation_Selector_PSO.csv` and
+explained in [../deployed_networks](../deployed_networks).
 
 Each figure is a vector PDF, so it can be zoomed without losing resolution. The PNG files
 are previews of the same figures.
@@ -13,6 +16,13 @@ are previews of the same figures.
 | [random_layouts_50.pdf](random_layouts_50.pdf) | The 50 random layouts |
 | [designed_layouts_43.pdf](designed_layouts_43.pdf) | The 43 designed layouts, in six families |
 | [descriptor_plane_grid.pdf](descriptor_plane_grid.pdf) | The dense grid of the descriptor plane |
+| [random_layouts_samples.csv](random_layouts_samples.csv) | Every sample of the random layouts, with its label and the decision of the network |
+| [designed_layouts_samples.csv](designed_layouts_samples.csv) | Every sample of the designed layouts, with its label and the decision of the network |
+
+In the two CSV files, `area` is in m² and `x_max` and `y_max` are in m. `formation` and
+`label` give the formation of the geometric rule, as a name and as an index (0 n-gon, 1 Line-x,
+2 Line-y), `prediction` is the formation chosen by the network and `correct` is 1 when the two
+agree. `x` and `y` are the position of the sample on the floor.
 
 ## How the samples were built
 
@@ -59,6 +69,7 @@ The metrics are computed over all the samples of each set.
 | 50 random layouts | 13,933 | 1,604 | 0.980 | 0.971 | 0.859 | 0.736 |
 | 43 designed layouts | 10,896 | 666 | 0.936 | 0.872 | 0.874 | 0.759 |
 | Grid of the descriptor plane | 12,423 | 4,141 | 0.755 | 0.554 | 0.783 | 0.622 |
+| Test set of the article, the three test scenarios with the random and designed layouts | 25,411 | 2,168 | 0.961 | 0.923 | 0.880 | 0.773 |
 
 The accuracy on the random layouts is misleading, because 97 % of their samples are labeled
 n-gon, so the macro F1 and Cohen's kappa are the measures to compare. Most errors are n-gon
