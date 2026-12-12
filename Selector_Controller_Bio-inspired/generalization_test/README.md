@@ -2,10 +2,8 @@
 
 This folder shows the layouts on which the deployed Formation Selector was evaluated beyond
 its training layouts. In the article, the test set joins the three test scenarios with the 50
-random and the 43 designed layouts of this folder. The grid of the descriptor plane was a
-further check, and it is not part of the test set of the article. None of these samples was
-used for training, and the network was not retrained. It is the network whose weights are
-stored in `../results_bio_inspired_selector_controller/Formation_Selector_PSO.csv` and
+random and the 43 designed layouts of this folder. None of these samples was used for
+training, and the network was not retrained. It is the network whose weights are stored in `../results_bio_inspired_selector_controller/Formation_Selector_PSO.csv` and
 explained in [../deployed_networks](../deployed_networks).
 
 Each figure is a vector PDF, so it can be zoomed without losing resolution. The PNG files
@@ -15,7 +13,6 @@ are previews of the same figures.
 | --- | --- |
 | [random_layouts_50.pdf](random_layouts_50.pdf) | The 50 random layouts |
 | [designed_layouts_43.pdf](designed_layouts_43.pdf) | The 43 designed layouts, in six families |
-| [descriptor_plane_grid.pdf](descriptor_plane_grid.pdf) | The dense grid of the descriptor plane |
 | [random_layouts_samples.csv](random_layouts_samples.csv) | Every sample of the random layouts, with its label and the decision of the network |
 | [designed_layouts_samples.csv](designed_layouts_samples.csv) | Every sample of the designed layouts, with its label and the decision of the network |
 
@@ -48,17 +45,13 @@ discarded.
   - (e) Fields of pillars of 0.3 m at pitches of 1.0 to 2.0 m.
   - (f) Obstacles that are not rectangles, namely L and U machines, round tanks and diagonal
     conveyors.
-- **Grid of the descriptor plane.** It is not a layout. The two spans range from 0.44 to
-  10 m, more densely around the thresholds, and the free area is set to 100, 70 and 40 % of
-  the rectangle of the spans.
 
 ## How to read the figures
 
 In the layouts, obstacles are grey and each sample is a dot in the color of its label, blue
 for the n-gon, orange for Line-x and green for Line-y. A black cross marks a sample that the
 network classified differently from the rule. The title of each panel gives the accuracy of
-the network on that layout and its number of errors. In the grid, each panel is the plane of
-the two spans at one share of free area, with the same marks.
+the network on that layout and its number of errors.
 
 ## Results
 
@@ -68,7 +61,6 @@ The metrics are computed over all the samples of each set.
 | --- | --- | --- | --- | --- | --- | --- |
 | 50 random layouts | 13,933 | 1,604 | 0.980 | 0.971 | 0.859 | 0.736 |
 | 43 designed layouts | 10,896 | 666 | 0.936 | 0.872 | 0.874 | 0.759 |
-| Grid of the descriptor plane | 12,423 | 4,141 | 0.755 | 0.554 | 0.783 | 0.622 |
 | Test set of the article, the three test scenarios with the random and designed layouts | 25,411 | 2,168 | 0.961 | 0.923 | 0.880 | 0.773 |
 
 The accuracy on the random layouts is misleading, because 97 % of their samples are labeled
@@ -83,5 +75,3 @@ instead of the preferred formation. A formation that does not fit was chosen in 
 ![Random layouts](random_layouts_50.png)
 
 ![Designed layouts](designed_layouts_43.png)
-
-![Grid of the descriptor plane](descriptor_plane_grid.png)
