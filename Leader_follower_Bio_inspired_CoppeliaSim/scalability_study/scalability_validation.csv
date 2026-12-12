@@ -1,0 +1,8 @@
+case,n,formation,coppeliasim_m,coppeliasim_samples,replay_no_residual_m,replay_isotropic_residual_m
+"3 robots, test scenarios",3,n-gone,0.017605,137,0.0017519567264325936,0.0261523887220508
+"3 robots, test scenarios",3,Line_x,0.004555,365,0.003942113760121305,0.018132463508337943
+"3 robots, test scenarios",3,Line_y,0.00445,411,2.8661454287520757e-05,0.033376657980192986
+"4 robots, adaptability, stage 2 before the failure",4,n-gone,0.038468,1,0.003525718682712229,0.026949301230536626
+"4 robots, adaptability, stage 2 before the failure",4,Line_y,0.003375,24,0.00030632210303891316,0.031672234684441386
+"5 robots, environment of Lee",5,n-gone,0.1684725,739,0.0477831874272452,0.0585520178580485
+"5 robots, environment of Lee",5,Line_x,0.001075,1379,0.0011503221564726231,0.04488297187070383
