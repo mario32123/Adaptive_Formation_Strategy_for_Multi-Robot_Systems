@@ -1,0 +1,13 @@
+quantity,value,meaning
+leader_step_median_m,0.2004275679640904,"step of the leader between consecutive waypoints, median"
+leader_step_p95_m,0.2702668361882772,"the same, 95th percentile"
+leader_step_max_m,0.698055871689366,"the same, largest"
+follower_step_bound_m,0.4,"bound of the search box of each follower, s_max"
+planned_along_route_median_m,0.3415870167321937,"displacement planned for a robot in a step along the route, median"
+margin_along_route_m,0.05841298326780631,s_max minus that displacement
+planned_across_route_median_m,0.018504354044035998,"displacement planned across the route, median"
+residual_difference_median_m,0.023805566473754716,"difference of the residuals of consecutive robots, eps_r, median"
+residual_difference_p90_m,0.11550239577327776,"the same, 90th percentile"
+solve_interval_median_s,9.280000000000001,"time between solves of the per-step problem, median"
+solve_interval_p10_s,7.52199999999998,"the same, 10th percentile"
+solve_interval_p90_s,14.769999999999982,"the same, 90th percentile"
